@@ -3,7 +3,7 @@ import {
   Crown, Sparkles, Star, Sunrise, Moon, Brain, Palette, Calendar, Pin 
 } from 'lucide-react'
 
-const ICON_MAP: Record<string, any> = {
+const ICON_MAP: Record<string, import("lucide-react").LucideIcon> = {
   Rocket, Flame, Zap, Dumbbell, Gem, Target, Trophy, Medal, 
   Crown, Sparkles, Star, Sunrise, Moon, Brain, Palette, Calendar
 }

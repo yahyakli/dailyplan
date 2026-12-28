@@ -1,6 +1,8 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { savePlanLocally, getGuestPlanCount } from '@/lib/storage'
+import { normalizePlan } from '@/lib/planAdapter'
+import { createLocalPlan } from '@/lib/localPlanner'
 import { useSession } from 'next-auth/react'
 import { toast } from 'sonner'
 import type { Plan, Badge } from '@/lib/types'
@@ -8,7 +10,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { Star, AlertTriangle, Calendar, Info, Sparkles, Timer, ArrowRight } from 'lucide-react'
 import BadgeUnlockToast from './BadgeUnlockToast'
 import TimeSlotVisualizer from './TimeSlotVisualizer'
-import { timeToMinutes, type AvailableSlot, type ConflictInfo } from '@/lib/timeValidation'
+import { timeToMinutes, type AvailableSlot } from '@/lib/timeValidation'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -47,7 +49,7 @@ const CONTEXT_TAGS = [
 ]
 
 export default function BrainDump({ onPlanReady, onLoading }: Props) {
-  const { data: session } = useSession()
+  const { data: session, status: sessionStatus } = useSession()
   const locale = useLocale()
   const t = useTranslations()
   const today = new Date()
@@ -158,7 +160,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
       
       const slots: OccupiedSlot[] = []
       localPlans.forEach(p => {
-        p.blocks?.forEach((b: any) => {
+        p.blocks?.forEach((b: Plan['blocks'][number]) => {
           slots.push({
             startTime: b.startTime,
             endTime: b.endTime,
@@ -191,11 +193,6 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
       return
     }
 
-    if (selectedTags.length === 0) {
-      toast.error(t('braindump.errorNoTags') || 'Please select at least one context tag.')
-      return
-    }
-
     setLoading(true)
     onLoading(true)
     setShowConflictWarning(false)
@@ -203,6 +200,13 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
     setAvailableSlots([])
 
     try {
+      if (!session) {
+        const plan = createLocalPlan({ tasks, date, startTime, endTime, contextTags: selectedTags })
+        savePlanLocally(plan)
+        onPlanReady(plan)
+        toast.success(t('braindump.successToast'))
+        return
+      }
       const res = await fetch('/api/plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -233,17 +237,19 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
         throw new Error(data.error || t('common.error'))
       }
 
-      const plan: Plan = {
+      const plan: Plan = normalizePlan({
         ...data,
+        braindump: tasks,
+        date,
         status: 'draft',
-        tasks: data.tasks.map((b: any, i: number) => ({
+        blocks: data.tasks.map((b: Plan['blocks'][number], i: number) => ({
           ...b,
-          id: `block-${Date.now()}-${i}`,
-          status: 'todo',
+          id: b.id || `block-${Date.now()}-${i}`,
+          status: 'pending',
           xpValue: b.xpValue || 10,
           order: i,
         })),
-      }
+      })
 
       savePlanLocally(plan)
       if (data.newBadges) setNewBadges(data.newBadges)
@@ -251,8 +257,8 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
       toast.success(t('braindump.successToast'))
       onPlanReady(plan)
 
-    } catch (err: any) {
-      toast.error(err.message)
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : t('common.error'))
     } finally {
       setLoading(false)
       onLoading(false)
@@ -279,9 +285,9 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           <p className="text-sm flex-1">
             {t('braindump.upsell').replace('{count}', String(guestCount))}
           </p>
-          <Button asChild size="sm">
-            <Link href="/auth/signup">{t('braindump.signupFree')}</Link>
-          </Button>
+          <Link href="/auth/signup" className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">
+            {t('braindump.signupFree')}
+          </Link>
         </Card>
       )}
 
@@ -297,6 +303,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           placeholder={t('braindump.placeholder')}
           className="w-full min-h-[140px] p-4 bg-muted/50 border border-border rounded-xl text-foreground text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none leading-relaxed"
         />
+        {!session && <p className="text-sm text-muted-foreground">{t('braindump.localHelp')}</p>}
       </div>
 
       {/* Date & Time Pickers */}
@@ -464,8 +471,8 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
       <Button 
         size="lg" 
         className="w-full h-14 text-base font-bold rounded-xl shadow-lg shadow-primary/20"
-        onClick={handleSubmit}
-        disabled={loading || tasks.length < 3 || selectedTags.length === 0}
+        onClick={() => handleSubmit()}
+        disabled={loading || sessionStatus === 'loading' || tasks.trim().length < 3}
       >
         {loading ? (
           <><Timer className="animate-spin mr-2" size={20} /> {t('braindump.generating')}</>

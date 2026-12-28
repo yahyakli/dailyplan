@@ -2,15 +2,10 @@ import type { Metadata } from 'next'
 import { Providers } from './providers'
 import Navbar from '@/components/Navbar'
 import JsonLd from '@/components/JsonLd'
-import './globals.css'
-import { Geist, Geist_Mono, Noto_Kufi_Arabic } from "next/font/google";
-import { cn } from "@/lib/utils";
+import '../globals.css'
 import { getMessages } from 'next-intl/server';
 import { locales } from '@/i18n/config';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
-const notoKufi = Noto_Kufi_Arabic({ subsets: ['arabic'], variable: '--font-arabic' });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -72,7 +67,7 @@ export default async function RootLayout({
   const isRtl = locale === 'ar';
 
   return (
-    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning className={cn("font-sans", geist.variable, geistMono.variable, notoKufi.variable)}>
+    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning className="font-sans">
       <body suppressHydrationWarning className={locale === 'ar' ? 'font-arabic' : 'font-sans'}>
         <Providers messages={messages} locale={locale}>
           <JsonLd />

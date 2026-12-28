@@ -9,22 +9,28 @@ export interface Block {
   endTime: string     // HH:MM
   title: string
   description?: string
-  category?: string
+  durationMin?: number
+  category: string
   priority: 'low' | 'medium' | 'high' | 'critical'
-  status: 'todo' | 'in_progress' | 'done' | 'skipped'
+  status: 'pending' | 'in_progress' | 'completed' | 'skipped' | 'todo' | 'done'
   xpValue: number
   order: number
+  notes?: string
+  completed?: boolean
+  progressPercentage?: number
 }
 
 export interface Plan {
   _id?: string        // MongoDB ID
   title: string
   braindump: string
-  planDate: string
+  date: string
   startTime: string
   endTime: string
   contextTags: string[]
-  tasks: Block[]
+  blocks: Block[]
+  overflow: string[]
+  insight?: string
   status: 'draft' | 'active' | 'completed' | 'missed'
   totalXPEarned: number
   completionRate: number

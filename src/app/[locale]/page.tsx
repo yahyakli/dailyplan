@@ -4,7 +4,7 @@ import BrainDump from '@/components/BrainDump'
 import ScheduleView from '@/components/ScheduleView'
 import type { Plan } from '@/lib/types'
 import { useTranslations } from 'next-intl'
-import { getPlanByDate } from '@/lib/storage'
+import { getPlanByDate, localDate } from '@/lib/storage'
 
 export default function Home() {
   const [plan, setPlan] = useState<Plan | null>(null)
@@ -13,11 +13,11 @@ export default function Home() {
 
   useEffect(() => {
     // Check for today's plan in local storage on mount (for persistent Guest experience)
-    const today = new Date().toISOString().split('T')[0]
+    const today = localDate()
     const localPlan = getPlanByDate(today)
-    if (localPlan) {
-      setPlan(localPlan)
-    }
+    let cancelled = false
+    queueMicrotask(() => { if (!cancelled && localPlan) setPlan(localPlan) })
+    return () => { cancelled = true }
   }, [])
 
   return (

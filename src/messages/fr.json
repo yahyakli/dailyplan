@@ -27,6 +27,11 @@
     "scheduling": "Planification de votre journée..."
   },
   "braindump": {
+    "editBlock": "Modifier la t\u00e2che",
+    "taskTitle": "Titre",
+    "saveBlock": "Enregistrer",
+    "editError": "Saisissez un titre et un horaire valide sans chevaucher les t\u00e2ches voisines.",
+    "localHelp": "Saisissez une tâche par ligne. Ajoutez une durée comme (45m). Par défaut, chaque tâche dure 30 minutes.",
     "label": "Vider le cerveau — tout ce que vous avez à faire aujourd'hui",
     "placeholder": "Réunion avec Jake à 14h\nTerminer le rapport trimestriel\nRépondre aux e-mails en attente\nSéance de sport\nFaire les courses\nRelire les pull requests...",
     "startTime": "Heure de début",

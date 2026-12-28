@@ -1,3 +1,4 @@
+import type { PipelineStage } from 'mongoose'
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { connectDB } from '@/lib/mongodb'
@@ -16,7 +17,7 @@ export async function GET(req: NextRequest) {
     await connectDB()
 
     const today = new Date()
-    const match: any = {}
+    const match: Record<string, unknown> = {}
 
     if (period === 'month') {
       const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1)
@@ -28,7 +29,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Aggregate ranking
-    const pipeline: any[] = [
+    const pipeline: PipelineStage[] = [
       { $match: match },
       { $group: { _id: '$userId', totalXP: { $sum: '$xp' } } },
       { $sort: { totalXP: -1 } },
@@ -54,7 +55,7 @@ export async function GET(req: NextRequest) {
     ]
 
     // If All-Time, just sort users by points
-    let entries: any[] = []
+    let entries: Array<{ userId: unknown; name: string; image?: string; points: number }> = []
     if (period === 'alltime') {
        entries = await User.find({ isDeleted: false })
         .sort({ points: -1 })

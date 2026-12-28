@@ -19,7 +19,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const darkModeActive = document.documentElement.classList.contains('dark')
-    setIsDark(darkModeActive)
+    queueMicrotask(() => setIsDark(darkModeActive))
     const observer = new MutationObserver(() => {
       setIsDark(document.documentElement.classList.contains('dark'))
     })

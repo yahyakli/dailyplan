@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { connectDB } from '@/lib/mongodb'
 import { User } from '@/models/User'
+import { Plan as PlanModel } from '@/models/Plan'
 import { Score } from '@/models/Score'
 import { Streak } from '@/models/Streak'
 import { Achievement } from '@/models/Achievement'
-import { calculatePoints, checkNewBadges, updateStreak, BADGES } from '@/lib/scoring'
+import { calculatePoints, checkNewBadges, updateStreak, BADGES } from '@/lib/legacyScoring'
 import type { Plan, BadgeId } from '@/lib/types'
 
 export async function POST(req: NextRequest) {
@@ -22,6 +23,15 @@ export async function POST(req: NextRequest) {
     if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 })
 
     const userId = user._id
+
+    const started = await PlanModel.findOneAndUpdate(
+      { userId, planDate: new Date(plan.date), status: 'draft' },
+      { $set: { status: 'active' } },
+      { new: true }
+    )
+    if (!started) {
+      return NextResponse.json({ error: 'Draft plan not found' }, { status: 404 })
+    }
 
     // Get or create score, streak, achievement docs
     let score = await Score.findOne({ userId })

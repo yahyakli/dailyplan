@@ -1,7 +1,9 @@
 import { Trophy, Medal, Award } from 'lucide-react'
+import type { LeaderboardEntry } from '@/lib/types'
+import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export default function Podium({ entries }: { entries: any[] }) {
+export default function Podium({ entries }: { entries: LeaderboardEntry[] }) {
   const topThree = entries.slice(0, 3)
   if (topThree.length === 0) return null
 
@@ -18,7 +20,7 @@ export default function Podium({ entries }: { entries: any[] }) {
   )
 }
 
-function PodiumSpot({ entry, rank, icon: Icon, color }: { entry: any, rank: number, icon: any, color: string }) {
+function PodiumSpot({ entry, rank, icon: Icon, color }: { entry: LeaderboardEntry, rank: number, icon: LucideIcon, color: string }) {
   return (
     <div className={cn("flex flex-col items-center", rank === 1 ? "pb-4" : "")}>
       <div className="relative mb-2">
@@ -33,7 +35,7 @@ function PodiumSpot({ entry, rank, icon: Icon, color }: { entry: any, rank: numb
       </div>
       <div className={cn("bg-muted/50 rounded-t-lg p-3 text-center flex flex-col items-center", rank === 1 ? "h-24" : "h-16")}>
         <span className="font-heading font-bold text-sm truncate w-20">{entry.name}</span>
-        <span className="font-heading font-bold text-primary">{entry.points}</span>
+        <span className="font-heading font-bold text-primary">{entry.totalPoints}</span>
       </div>
     </div>
   )

@@ -1,4 +1,6 @@
 import { connectDB } from './mongodb'
+import type { IBadgeRef } from '@/models/User'
+import type { ITask } from '@/models/Plan'
 import { User } from '@/models/User'
 import { Badge } from '@/models/Badge'
 import { Plan } from '@/models/Plan'
@@ -17,7 +19,7 @@ export async function runBadgeCheck(userId: string) {
   const user = await User.findById(userId)
   if (!user) throw new Error('User not found')
 
-  const earnedBadgeIds = user.badges.map((b: any) => b.badgeId)
+  const earnedBadgeIds = user.badges.map((b: IBadgeRef) => b.badgeId)
   const unearnedBadges = await Badge.find({ _id: { $nin: earnedBadgeIds } })
 
   if (unearnedBadges.length === 0) return { newBadges: [] }
@@ -31,7 +33,7 @@ export async function runBadgeCheck(userId: string) {
   if (newlyEarnedBadges.length === 0) return { newBadges: [] }
 
   // 4. Award Badges & XP
-  const updates: any[] = []
+  const updates: Promise<unknown>[] = []
   let totalXPReward = 0
 
   for (const badge of newlyEarnedBadges) {
@@ -81,9 +83,9 @@ async function aggregateUserStats(userId: string) {
   const usedContexts = new Set<string>()
 
   for (const plan of plans) {
-    const completedTasks = plan.tasks.filter((t: any) => t.status === 'done')
+    const completedTasks = plan.tasks.filter((t: ITask) => t.status === 'done')
     totalCompletedTasks += completedTasks.length
-    criticalTaskCount += completedTasks.filter((t: any) => t.priority === 'critical').length
+    criticalTaskCount += completedTasks.filter((t: ITask) => t.priority === 'critical').length
     
     if (plan.startTime <= '07:00') earlyStartCount++
     if (plan.endTime >= '22:00') lateEndCount++
@@ -93,7 +95,7 @@ async function aggregateUserStats(userId: string) {
       usedContexts.add(tag)
     })
 
-    if (plan.tasks.length > 0 && plan.tasks.every((t: any) => t.status === 'done')) {
+    if (plan.tasks.length > 0 && plan.tasks.every((t: ITask) => t.status === 'done')) {
       perfectDayCount++
     }
   }

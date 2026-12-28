@@ -5,7 +5,7 @@ import { User } from '@/models/User'
 import { Score } from '@/models/Score'
 import { Streak } from '@/models/Streak'
 import { Achievement } from '@/models/Achievement'
-import { calculatePoints, checkNewBadges, updateStreak, BADGES } from '@/lib/scoring'
+import { calculatePoints, checkNewBadges, updateStreak, BADGES } from '@/lib/legacyScoring'
 import type { Plan, BadgeId } from '@/lib/types'
 
 export async function POST(req: NextRequest) {

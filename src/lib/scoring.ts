@@ -1,4 +1,4 @@
-import type { Plan, Block, Badge } from './types'
+import type { IBadge } from '@/models/Badge'
 
 export interface ScoreBreakdown {
   reason: string
@@ -51,7 +51,7 @@ export function calculateXP(
  */
 export async function checkBadges(
   userId: string,
-  unearnedBadges: any[], // Full Badge documents from DB
+  unearnedBadges: IBadge[], // Full Badge documents from DB
   aggregates: {
     planCount: number
     streakCurrent: number
@@ -67,13 +67,13 @@ export async function checkBadges(
     languagesSwitched: number
     darkModeDays: number
     referralCount: number
-    [key: string]: any
+    [key: string]: unknown
   }
-): Promise<any[]> {
-  const earned: any[] = []
+): Promise<IBadge[]> {
+  const earned: IBadge[] = []
 
   for (const badge of unearnedBadges) {
-    const { type, value, priority, context, time, categories } = badge.condition
+    const { type, value, priority, context } = badge.condition
     let isEarned = false
 
     switch (type) {

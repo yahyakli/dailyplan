@@ -2,6 +2,7 @@
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { Link } from '@/i18n/navigation'
 
 interface Props {
   children: React.ReactNode
@@ -59,22 +60,22 @@ export default function AuthGate({ children, soft = false, message }: Props) {
           {message || 'Create a free account to unlock this feature and track your productivity.'}
         </p>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href="/auth/signup" style={{
+          <Link href="/auth/signup" style={{
             padding: '10px 22px',
             background: 'linear-gradient(135deg, var(--accent), #9b8af7)',
             borderRadius: 8, color: '#fff', textDecoration: 'none',
             fontFamily: 'Syne', fontWeight: 700, fontSize: 14,
           }}>
             Sign up free →
-          </a>
-          <a href="/auth/signin" style={{
+          </Link>
+          <Link href="/auth/signin" style={{
             padding: '10px 22px',
             background: 'var(--surface)', border: '1px solid var(--border)',
             borderRadius: 8, color: 'var(--muted)', textDecoration: 'none',
             fontFamily: 'Syne', fontWeight: 600, fontSize: 14,
           }}>
             Sign in
-          </a>
+          </Link>
         </div>
       </div>
     )

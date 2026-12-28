@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
 import { TrendingUp, Calendar, CheckCircle2, Target, BarChart3 } from 'lucide-react'
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -36,7 +37,7 @@ export default function ProgressPage() {
     }
   }, [status])
 
-  if (loading) return <div className="p-8 text-center text-muted-foreground">Loading...</div>
+  if (status === 'loading' || (status === 'authenticated' && loading)) return <div className="p-8 text-center text-muted-foreground">Loading...</div>
   if (!stats) return <div className="p-8 text-center text-muted-foreground">No data found.</div>
 
   const pieData = Object.entries(stats.categoryBreakdown).map(([name, data]) => ({

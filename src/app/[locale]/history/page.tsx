@@ -2,13 +2,16 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import type { Plan } from '@/lib/types'
+import { normalizePlan } from '@/lib/planAdapter'
+import { getRecentPlans } from '@/lib/storage'
+import { Link } from '@/i18n/navigation'
 import HistoryCard from '@/components/HistoryCard'
 import PlanDetailDrawer from '@/components/PlanDetailDrawer'
 import { useTranslations } from 'next-intl'
 import { CalendarDays } from 'lucide-react'
 
 export default function HistoryPage() {
-  const { data: session } = useSession()
+  const { data: session, status } = useSession()
   const [plans, setPlans] = useState<Plan[]>([])
   const [selected, setSelected] = useState<Plan | null>(null)
   const [cursor, setCursor] = useState<string | null>(null)
@@ -23,9 +26,11 @@ export default function HistoryPage() {
     try {
       const url = `/api/history?limit=10${cursor && !reset ? `&cursor=${cursor}` : ''}`
       const res = await fetch(url)
+      if (!res.ok) throw new Error('Unable to load history')
       const data = await res.json()
 
-      setPlans(prev => reset ? data.items : [...prev, ...data.items])
+      const items = (data.items as unknown[]).map(normalizePlan)
+      setPlans(prev => reset ? items : [...prev, ...items])
       setCursor(data.nextCursor)
       setHasMore(!!data.nextCursor)
     } catch (err) {
@@ -36,8 +41,14 @@ export default function HistoryPage() {
   }, [cursor, hasMore, loading])
 
   useEffect(() => {
+    if (status === 'loading') return
+    if (status === 'unauthenticated') {
+      setPlans(getRecentPlans())
+      setHasMore(false)
+      return
+    }
     fetchPlans(true)
-  }, []) // Initial fetch
+  }, [status]) // Load once per session change
 
   // Infinite scroll
   useEffect(() => {
@@ -62,14 +73,14 @@ export default function HistoryPage() {
         {!session && (
           <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(124,106,247,0.08)', border: '1px solid rgba(124,106,247,0.2)', marginBottom: 24, fontSize: 13, color: 'var(--muted)' }}>
             {t('history.guestNotice')}{' '}
-            <a href="/auth/signup" style={{ color: 'var(--accent)' }}>{t('history.guestSignup')}</a>{' '}{t('history.guestSignupSuffix')}
+          <Link href="/auth/signup" style={{ color: 'var(--accent)' }}>{t('history.guestSignup')}</Link>{' '}{t('history.guestSignupSuffix')}
           </div>
         )}
 
         {plans.length === 0 && !loading ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--muted)' }}>
             <CalendarDays size={48} strokeWidth={1} style={{ margin: '0 auto 16px', opacity: 0.5 }} />
-            <p style={{ fontSize: 15 }}>{t('history.empty')} <a href="/" style={{ color: 'var(--accent)' }}>{t('history.createFirst')}</a></p>
+            <p style={{ fontSize: 15 }}>{t('history.empty')} <Link href="/" style={{ color: 'var(--accent)' }}>{t('history.createFirst')}</Link></p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

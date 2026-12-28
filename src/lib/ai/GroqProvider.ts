@@ -41,10 +41,10 @@ export class GroqProvider implements AIProvider {
           }
 
         } catch (err: unknown) {
-          lastError = err as Error
+          lastError = err instanceof Error ? err : new Error(String(err))
           
           // If rate limited, retry with backoff or switch model
-          if ((err as any).status === 429) {
+          if (typeof err === 'object' && err !== null && 'status' in err && err.status === 429) {
             if (i < maxRetries - 1) {
               const waitTime = Math.pow(2, i + 1) * 1000
               console.warn(`Groq rate limit on ${model}. Retry ${i + 1}/${maxRetries} in ${waitTime}ms...`)

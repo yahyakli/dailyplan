@@ -7,6 +7,7 @@ import { Plan } from '@/models/Plan'
 import { User } from '@/models/User'
 import { AICache } from '@/models/AICache'
 import { AILog } from '@/models/AILog'
+import { XPLog } from '@/models/XPLog'
 import { sha256 } from '@/lib/hash'
 import {
   findInternalConflicts,
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     
     let userId: string | null = null
     let user = null
-    let guestSessionId = req.cookies.get('guestSessionId')?.value || 'anonymous'
+    const guestSessionId = req.cookies.get('guestSessionId')?.value || 'anonymous'
     const ip = req.headers.get('x-forwarded-for') || '127.0.0.1'
 
     if (session?.user?.email) {
@@ -129,6 +130,7 @@ export async function POST(req: NextRequest) {
     // Check internal conflicts
     const blocksAsBlocks: Block[] = validTasks.map((t, i) => ({
       ...t,
+      durationMin: timeToMinutes(t.endTime) - timeToMinutes(t.startTime),
       status: 'todo',
       xpValue: t.xpValue || 10,
       order: i,
@@ -225,9 +227,9 @@ export async function POST(req: NextRequest) {
       isGuestPlan: true
     })
 
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Plan API error:', err)
-    return NextResponse.json({ error: err.message || 'Internal server error' }, { status: 500 })
+    return NextResponse.json({ error: err instanceof Error ? err.message : 'Internal server error' }, { status: 500 })
   }
 }
 

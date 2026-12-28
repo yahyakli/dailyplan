@@ -13,20 +13,24 @@ function PlanContent() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let cancelled = false
     // Try to load plan by date param, or fall back to most recent
     const dateParam = searchParams.get('date')
 
     if (dateParam) {
       const found = getPlanByDate(dateParam)
-      if (found) { setPlan(found); setLoading(false); return }
+      if (found) {
+        queueMicrotask(() => { if (!cancelled) { setPlan(found); setLoading(false) } })
+        return () => { cancelled = true }
+      }
     }
 
     // Fall back to most recent plan
     const recent = getRecentPlans(1)
-    if (recent.length > 0) {
-      setPlan(recent[0])
-    }
-    setLoading(false)
+    queueMicrotask(() => {
+      if (!cancelled) { setPlan(recent[0] ?? null); setLoading(false) }
+    })
+    return () => { cancelled = true }
   }, [searchParams])
 
   if (loading) {

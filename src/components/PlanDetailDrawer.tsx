@@ -33,7 +33,7 @@ export default function PlanDetailDrawer({ plan, onClose }: Props) {
           <div>
             <Label className="text-xs text-muted-foreground uppercase">{t('history.tasks')}</Label>
             <div className="mt-2 space-y-2">
-              {plan.tasks.map((task, i) => (
+              {plan.blocks.map((task, i) => (
                 <div key={i} className="p-3 bg-muted/50 rounded-lg text-sm border">
                   {task.title}
                 </div>

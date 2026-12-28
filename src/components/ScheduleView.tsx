@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import BadgeUnlockToast from './BadgeUnlockToast'
 import type { Badge } from '@/lib/types'
 import { useSession } from 'next-auth/react'
+import LocalBlockEditor from './LocalBlockEditor'
 
 interface Props {
   plan: Plan
@@ -55,7 +56,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
   // Load block progress from API when plan becomes active
   const loadProgress = useCallback(async () => {
     if (currentPlan.status !== 'active' && currentPlan.status !== 'completed') return
-    if (!session) return
+    if (!session || currentPlan.isGuestPlan) return
 
     setIsLoadingProgress(true)
     try {
@@ -66,7 +67,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
         let hasChanges = false
         const currentMap = blockProgressRef.current
 
-        data.progress?.forEach((p: any) => {
+        data.progress?.forEach((p: BlockProgressInfo & { blockIndex: number; startedAt?: string; completedAt?: string }) => {
           const newEntry: BlockProgressInfo = {
             status: p.status,
             completionPercentage: p.completionPercentage,
@@ -98,7 +99,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
     } finally {
       setIsLoadingProgress(false)
     }
-  }, [currentPlan.date, currentPlan.status, session])
+  }, [currentPlan.date, currentPlan.status, currentPlan.isGuestPlan, session])
 
   useEffect(() => {
     loadProgress()
@@ -129,13 +130,17 @@ export default function ScheduleView({ plan, onReset }: Props) {
   const handleStartPlan = async () => {
     setStarting(true)
     try {
-      if (session) {
+      if (session && !currentPlan.isGuestPlan) {
         const res = await fetch('/api/score/start', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ plan: currentPlan }),
         })
         const data = await res.json()
+        if (!res.ok) {
+          toast.error(data.error || 'Unable to start plan')
+          return
+        }
         if (res.ok) {
           if (data.newBadges?.length > 0) setNewBadges(data.newBadges)
           if (data.pointsEarned) toast.success(`+${data.pointsEarned} ${t('profile.totalPoints') || 'Points'} ⚡`)
@@ -190,7 +195,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
     savePlanLocally(updatedPlan)
 
     // Don't sync to API if plan is still a draft OR if no session (Guest)
-    if (currentPlan.status === 'draft' || !session) return
+    if (currentPlan.status === 'draft' || !session || currentPlan.isGuestPlan) return
 
     try {
       const currentStatus = updates.status || blockProgressRef.current[blockIndex]?.status || 'pending'
@@ -238,14 +243,14 @@ export default function ScheduleView({ plan, onReset }: Props) {
       console.error('Progress update failed:', err)
       loadProgress()
     }
-  }, [currentPlan.date, currentPlan.blocks, currentPlan.status, session, loadProgress])
+  }, [currentPlan.date, currentPlan.blocks, currentPlan.status, currentPlan.isGuestPlan, session, loadProgress])
 
   const handleUndo = useCallback(async (blockIndex: number) => {
     const currentInfo = blockProgressRef.current[blockIndex]
     const isUndoingInprogress = currentInfo?.status === 'in_progress'
 
     try {
-      if (session) {
+      if (session && !currentPlan.isGuestPlan) {
         const res = await fetch('/api/plan/progress', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -298,7 +303,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
       console.error('Undo failed:', err)
       loadProgress()
     }
-  }, [currentPlan.date, currentPlan.blocks, currentPlan.status, session, loadProgress])
+  }, [currentPlan.date, currentPlan.blocks, currentPlan.status, currentPlan.isGuestPlan, session, loadProgress])
 
 
   // Calculate plan progress stats
@@ -542,7 +547,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
                 block={block}
                 index={i}
                 isActive={currentPlan.status === 'active' || currentPlan.status === 'completed'}
-                isGuest={!session}
+                isGuest={!session || currentPlan.isGuestPlan}
                 isLocked={isLocked}
                 progress={blockProgress[i]}
                 onProgressUpdate={(updates) => handleProgressUpdate(i, updates)}
@@ -551,6 +556,14 @@ export default function ScheduleView({ plan, onReset }: Props) {
                 }
                 onUndo={() => handleUndo(i)}
               />
+              {currentPlan.isGuestPlan && (
+                <LocalBlockEditor plan={currentPlan} index={i} onSave={(edited) => {
+                  const blocks = currentPlan.blocks.map((item, index) => index === i ? edited : item)
+                  const updated = { ...currentPlan, blocks }
+                  setCurrentPlan(updated)
+                  savePlanLocally(updated)
+                }} />
+              )}
               {next && (
                 <div 
                   style={{ 

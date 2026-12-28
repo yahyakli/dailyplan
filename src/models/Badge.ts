@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, model, models } from 'mongoose'
 
-export interface IBadge extends Document {
+export interface IBadge {
   _id: string // Slug: 'early_bird', 'perfect_week', etc.
   name: {
     en: string
@@ -15,7 +15,7 @@ export interface IBadge extends Document {
   icon: string
   tier: 'bronze' | 'silver' | 'gold' | 'platinum'
   category: 'streak' | 'completion' | 'planning' | 'social' | 'special'
-  condition: Record<string, any>
+  condition: { type: string; value: number; priority?: string; context?: string }
   xpReward: number
   isSecret: boolean
   totalEarned: number

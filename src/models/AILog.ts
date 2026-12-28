@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, model, models } from 'mongoose'
 
-export interface IAILog extends Document {
+export interface IAILog {
   userId?: mongoose.Types.ObjectId
   guestSessionId?: string
   ip?: string

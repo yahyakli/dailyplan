@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-sans: Arial, "Segoe UI", sans-serif;
+    --font-mono: Consolas, monospace;
+    --font-arabic: "Segoe UI", Tahoma, Arial, sans-serif;
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
     --card: 210 40% 98%;

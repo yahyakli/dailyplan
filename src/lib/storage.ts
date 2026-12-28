@@ -1,48 +1,55 @@
 import type { Plan } from './types'
+import { normalizePlan } from './planAdapter'
 
-const KEY_PLAN_PREFIX = 'dailyplan:plan:'
-const KEY_GUEST_PLAN_COUNT = 'dailyplan:guestcount'
-
-// ─── Plans (guest localStorage) ───────────────────────────────────────────────
+const PREFIX = 'dailyplan:plan:'
+const COUNT = 'dailyplan:guestcount'
 
 export function savePlanLocally(plan: Plan): void {
-  const timestamp = new Date().getTime()
-  const key = `${KEY_PLAN_PREFIX}${plan.date}:${timestamp}`
-  localStorage.setItem(key, JSON.stringify({ ...plan, createdAt: new Date().toISOString() }))
+  // A plan has one stable local entry per day. Repeated progress updates replace it.
+  const key = `${PREFIX}${plan.date}:current`
+  const exists = localStorage.getItem(key) !== null
+  localStorage.setItem(key, JSON.stringify({ ...plan, createdAt: plan.createdAt ?? new Date().toISOString() }))
+  if (!exists) localStorage.setItem(COUNT, String(getGuestPlanCount() + 1))
+}
 
-  // Track guest plan count for upsell prompt
-  const count = getGuestPlanCount()
-  localStorage.setItem(KEY_GUEST_PLAN_COUNT, String(count + 1))
+function readPlan(key: string): Plan | null {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? normalizePlan(JSON.parse(raw)) : null
+  } catch {
+    return null
+  }
 }
 
 export function getPlanByDate(date: string): Plan | null {
+  if (typeof window === 'undefined') return null
+  const current = readPlan(`${PREFIX}${date}:current`)
+  if (current) return current
   const keys = Object.keys(localStorage)
-    .filter(k => k.startsWith(`${KEY_PLAN_PREFIX}${date}`))
-    .sort()
-    .reverse()
-  
-  if (keys.length === 0) return null
-  
-  const raw = localStorage.getItem(keys[0])
-  if (!raw) return null
-  try { return JSON.parse(raw) } catch { return null }
+    .filter(key => key.startsWith(`${PREFIX}${date}:`))
+    .sort().reverse()
+  for (const key of keys) {
+    const plan = readPlan(key)
+    if (plan) return plan
+  }
+  return null
 }
 
 export function getRecentPlans(limit = 7): Plan[] {
   if (typeof window === 'undefined') return []
-  const keys = Object.keys(localStorage)
-    .filter(k => k.startsWith(KEY_PLAN_PREFIX))
-    .sort()
-    .reverse()
-    .slice(0, limit)
-
-  return keys.map(k => {
-    try { return JSON.parse(localStorage.getItem(k) || '') }
-    catch { return null }
-  }).filter(Boolean) as Plan[]
+  const dates = [...new Set(Object.keys(localStorage)
+    .filter(key => key.startsWith(PREFIX))
+    .map(key => key.slice(PREFIX.length).split(':')[0]))]
+    .sort().reverse()
+  return dates.map(getPlanByDate).filter((plan): plan is Plan => plan !== null).slice(0, limit)
 }
 
 export function getGuestPlanCount(): number {
-  const raw = localStorage.getItem(KEY_GUEST_PLAN_COUNT)
-  return raw ? parseInt(raw) : 0
+  if (typeof window === 'undefined') return 0
+  const count = Number(localStorage.getItem(COUNT) ?? 0)
+  return Number.isFinite(count) ? count : 0
+}
+
+export function localDate(date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }

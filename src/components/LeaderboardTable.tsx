@@ -1,5 +1,5 @@
 import type { LeaderboardEntry } from '@/lib/types'
-import { BADGES } from '@/lib/scoring'
+import { BADGES } from '@/lib/legacyScoring'
 import BadgeIcon from './BadgeIcon'
 import { Trophy, Medal, Award, Flame } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -80,7 +80,7 @@ export default function LeaderboardTable({ entries, currentUserId }: {
             {/* Points */}
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: 18, background: 'linear-gradient(135deg, var(--accent), var(--accent-2))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                {entry.points.toLocaleString()}
+                {(entry.totalPoints ?? 0).toLocaleString()}
               </div>
               <div style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('leaderboard.pts')}</div>
             </div>

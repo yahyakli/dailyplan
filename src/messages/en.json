@@ -27,6 +27,11 @@
     "scheduling": "Scheduling your day..."
   },
   "braindump": {
+    "editBlock": "Edit task",
+    "taskTitle": "Task title",
+    "saveBlock": "Save changes",
+    "editError": "Enter a title and a valid time within the day, without overlapping neighboring tasks.",
+    "localHelp": "Enter one task per line. Add a duration such as (45m). Without one, each task gets 30 minutes.",
     "label": "Brain dump — everything on your plate today",
     "placeholder": "Write meeting with Jake at 2pm\nFinish the quarterly report\nReply to pending emails\nGym session\nPick up groceries\nReview pull requests...",
     "startTime": "Start time",

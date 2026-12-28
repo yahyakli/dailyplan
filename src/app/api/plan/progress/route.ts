@@ -33,7 +33,7 @@ interface ProgressResponse {
   startedAt?: Date
   completedAt?: Date
   pointsEarned?: number
-  newBadges?: any[]
+  newBadges?: unknown[]
   totalPoints: number
   canUndo?: boolean
   undoWindowRemaining?: number
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Find the plan
-    const plan = await Plan.findOne({ userId: user._id, date: planDate, isArchived: false })
+    const plan = await Plan.findOne({ userId: user._id, planDate: new Date(planDate) })
     if (!plan) {
       return NextResponse.json({ error: 'Plan not found' }, { status: 404 })
     }
@@ -88,8 +88,8 @@ export async function GET(req: NextRequest) {
     const inProgressCount = progressEntries.filter(
       (p) => p.status === 'in_progress'
     ).length
-    const completionPercentage = plan.blocks.length
-      ? Math.round((completedCount / plan.blocks.length) * 100)
+    const completionPercentage = plan.tasks.length
+      ? Math.round((completedCount / plan.tasks.length) * 100)
       : 0
 
     // Check undo availability for completed blocks
@@ -120,7 +120,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       planDate,
-      totalBlocks: plan.blocks.length,
+      totalBlocks: plan.tasks.length,
       completedBlocks: completedCount,
       inProgressBlocks: inProgressCount,
       completionPercentage,
@@ -166,13 +166,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Find the plan
-    const plan = await Plan.findOne({ userId: user._id, date: planDate, isArchived: false })
+    const plan = await Plan.findOne({ userId: user._id, planDate: new Date(planDate) })
     if (!plan) {
       return NextResponse.json({ error: 'Plan not found' }, { status: 404 })
     }
 
     // Validate block index
-    if (blockIndex < 0 || blockIndex >= plan.blocks.length) {
+    if (blockIndex < 0 || blockIndex >= plan.tasks.length) {
       return NextResponse.json(
         { error: 'Invalid block index' },
         { status: 400 }
@@ -367,7 +367,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    const plan = await Plan.findOne({ userId: user._id, date: planDate, isArchived: false })
+    const plan = await Plan.findOne({ userId: user._id, planDate: new Date(planDate) })
     if (!plan) {
       return NextResponse.json({ error: 'Plan not found' }, { status: 404 })
     }
@@ -377,7 +377,7 @@ export async function PATCH(req: NextRequest) {
 
     // Process updates
     const results = await Promise.all(
-      updates.map(async (update: any) => {
+      updates.map(async (update: Omit<ProgressUpdateRequest, 'status'> & { status: 'pending' | 'in_progress' | 'completed' | 'skipped' }) => {
         try {
           const progress = await updateBlockProgress(
             userId,

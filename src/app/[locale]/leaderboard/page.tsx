@@ -6,11 +6,12 @@ import LeaderboardTable from '@/components/LeaderboardTable'
 import Podium from '@/components/LeaderboardPodium'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
+import type { LeaderboardEntry } from '@/lib/types'
 
 export default function LeaderboardPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const [entries, setEntries] = useState<any[]>([])
+  const [entries, setEntries] = useState<LeaderboardEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [period, setPeriod] = useState('alltime')
   const [page, setPage] = useState(1)
@@ -19,7 +20,6 @@ export default function LeaderboardPage() {
   const t = useTranslations()
 
   const fetchEntries = useCallback(async (pageNum: number, reset = false) => {
-    if (reset) setEntries([])
     const res = await fetch(`/api/leaderboard?period=${period}&page=${pageNum}`)
     const data = await res.json()
 
@@ -29,8 +29,9 @@ export default function LeaderboardPage() {
   }, [period])
 
   useEffect(() => {
-    setPage(1)
-    fetchEntries(1, true)
+    let cancelled = false
+    queueMicrotask(() => { if (!cancelled) void fetchEntries(1, true) })
+    return () => { cancelled = true }
   }, [period, fetchEntries])
 
   // Infinite scroll
@@ -54,7 +55,7 @@ export default function LeaderboardPage() {
 
       <div className="flex gap-2 mb-6">
         {['alltime', 'month', 'week'].map(p => (
-          <Button key={p} variant={period === p ? 'default' : 'outline'} onClick={() => setPeriod(p)}>
+          <Button key={p} variant={period === p ? 'default' : 'outline'} onClick={() => { setPage(1); setPeriod(p) }}>
             {t(`leaderboard.${p}`)}
           </Button>
         ))}

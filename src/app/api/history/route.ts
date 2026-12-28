@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
     const cursor = searchParams.get('cursor')
     const limit = parseInt(searchParams.get('limit') || '10')
 
-    const query: any = { userId: user._id, isArchived: false }
+    const query: { userId: typeof user._id; isArchived: boolean; planDate?: { $lt: Date } } = { userId: user._id, isArchived: false }
     if (cursor) {
       query.planDate = { $lt: new Date(cursor) }
     }
