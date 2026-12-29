@@ -331,8 +331,8 @@ export default function ScheduleView({ plan, onReset }: Props) {
           <p
             style={{
               fontSize: 11,
-              color: 'var(--muted)',
-              fontFamily: 'Syne',
+              color: 'var(--ink-muted)',
+              fontFamily: 'var(--type-body)',
               textTransform: 'uppercase',
               letterSpacing: '0.07em',
               marginBottom: 4,
@@ -359,8 +359,8 @@ export default function ScheduleView({ plan, onReset }: Props) {
               style={{
                 ...actionBtnStyle,
                 flex: 1,
-                borderColor: 'var(--accent)',
-                color: 'var(--accent)',
+                borderColor: 'var(--brand-color)',
+                color: 'var(--brand-color)',
               }}
             >
               {t('schedule.newPlan')}
@@ -376,7 +376,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
           disabled={starting}
           style={{
             ...actionBtnStyle,
-            background: 'var(--accent)',
+            background: 'var(--brand-color)',
             color: '#fff',
             border: 'none',
             padding: '16px',
@@ -401,7 +401,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
             padding: '12px 16px',
             background: 'var(--surface)',
             borderRadius: 10,
-            border: '1px solid var(--border)',
+            border: '1px solid var(--line)',
           }}
         >
           <div
@@ -412,17 +412,17 @@ export default function ScheduleView({ plan, onReset }: Props) {
               marginBottom: 8,
             }}
           >
-            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink)' }}>
               {t('schedule.planProgress')}
             </span>
-            <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+            <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
               {completedCount}/{currentPlan.blocks.length} {t('history.blocks')} ({planCompletionPercentage}%)
             </span>
           </div>
           <div
             style={{
               height: 6,
-              background: 'var(--border)',
+              background: 'var(--line)',
               borderRadius: 3,
               overflow: 'hidden',
             }}
@@ -431,14 +431,14 @@ export default function ScheduleView({ plan, onReset }: Props) {
               style={{
                 height: '100%',
                 width: `${planCompletionPercentage}%`,
-                background: 'linear-gradient(90deg, var(--accent), #9b8af7)',
+                background: 'linear-gradient(90deg, var(--brand-color), #9b8af7)',
                 borderRadius: 3,
                 transition: 'width 0.3s ease',
               }}
             />
           </div>
           {inProgressCount > 0 && (
-            <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: 'var(--ink-muted)', marginTop: 6 }}>
               {inProgressCount} {t('history.blocks')} {t('schedule.inProgress')}
             </div>
           )}
@@ -463,13 +463,13 @@ export default function ScheduleView({ plan, onReset }: Props) {
               flexShrink: 0,
               display: 'flex',
               alignItems: 'center',
-              color: 'var(--accent)',
+              color: 'var(--brand-color)',
               paddingTop: 2,
             }}
           >
             <Lightbulb size={18} />
           </span>
-          <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.65, fontStyle: 'italic' }}>
+          <p style={{ fontSize: 13, color: 'var(--ink)', lineHeight: 1.65, fontStyle: 'italic' }}>
             {currentPlan.insight}
           </p>
         </div>
@@ -503,16 +503,16 @@ export default function ScheduleView({ plan, onReset }: Props) {
               textAlign: 'center',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6, color: 'var(--muted)' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6, color: 'var(--ink-muted)' }}>
               {stat.emoji}
             </div>
-            <div style={{ fontSize: 'clamp(18px, 5vw, 22px)', fontWeight: 700, fontFamily: 'Syne', lineHeight: 1 }}>
+            <div style={{ fontSize: 'clamp(18px, 5vw, 22px)', fontWeight: 700, fontFamily: 'var(--type-body)', lineHeight: 1 }}>
               {stat.value}
             </div>
             <div
               style={{
                 fontSize: 10,
-                color: 'var(--muted)',
+                color: 'var(--ink-muted)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
                 marginTop: 3,
@@ -542,7 +542,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
               textAlign: 'center',
               padding: '12px',
               fontSize: 12,
-              color: 'var(--muted)',
+              color: 'var(--ink-muted)',
             }}
           >
             {t('schedule.loadingProgress')}
@@ -578,7 +578,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
                     marginLeft: 26, 
                     height: 12, 
                     width: 2, 
-                    background: 'var(--border)', 
+                    background: 'var(--line)', 
                     opacity: 0.5,
                     marginBottom: 12,
                   }} 
@@ -594,12 +594,12 @@ export default function ScheduleView({ plan, onReset }: Props) {
                     margin: '0 0 4px 0',
                   }}
                 >
-                  <div style={{ flex: 1, height: 1, background: 'var(--border)', opacity: 0.4 }} />
+                  <div style={{ flex: 1, height: 1, background: 'var(--line)', opacity: 0.4 }} />
                   <span
                     style={{
                       fontSize: 10,
-                      color: 'var(--muted)',
-                      fontFamily: 'Syne',
+                      color: 'var(--ink-muted)',
+                      fontFamily: 'var(--type-body)',
                       fontWeight: 600,
                       letterSpacing: '0.07em',
                       whiteSpace: 'nowrap',
@@ -608,7 +608,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
                   >
                     · {gapMin} min ·
                   </span>
-                  <div style={{ flex: 1, height: 1, background: 'var(--border)', opacity: 0.4 }} />
+                  <div style={{ flex: 1, height: 1, background: 'var(--line)', opacity: 0.4 }} />
                 </div>
               )}
             </div>
@@ -635,9 +635,9 @@ function calcGapMinutes(endTime: string, nextStart: string): number {
 const actionBtnStyle: React.CSSProperties = {
   padding: '10px 14px',
   background: 'var(--surface)',
-  border: '1px solid var(--border)',
+  border: '1px solid var(--line)',
   borderRadius: 10,
-  color: 'var(--muted)',
+  color: 'var(--ink-muted)',
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: 500,

@@ -14,7 +14,7 @@ export default function OverflowList({ tasks, compact = false }: Props) {
           <span key={i} style={{
             fontSize: 12, padding: '3px 10px', borderRadius: 12,
             background: 'rgba(136,136,160,0.12)', border: '1px solid rgba(136,136,160,0.2)',
-            color: 'var(--muted)',
+            color: 'var(--ink-muted)',
           }}>
             {task}
           </span>
@@ -35,13 +35,13 @@ export default function OverflowList({ tasks, compact = false }: Props) {
         <span style={{ fontSize: 18 }}>📤</span>
         <div>
           <h3 style={{
-            fontFamily: 'Syne', fontSize: 13, fontWeight: 700,
+            fontFamily: 'var(--type-body)', fontSize: 13, fontWeight: 700,
             textTransform: 'uppercase', letterSpacing: '0.06em',
             color: '#f7c76a',
           }}>
             Didn&apos;t fit today
           </h3>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 1 }}>
+          <p style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 1 }}>
             {tasks.length} task{tasks.length !== 1 ? 's' : ''} pushed to tomorrow
           </p>
         </div>
@@ -59,16 +59,16 @@ export default function OverflowList({ tasks, compact = false }: Props) {
               padding: '8px 12px',
               background: 'rgba(255,255,255,0.02)',
               borderRadius: 7,
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
             }}
           >
             <span style={{
               marginTop: 2, display: 'inline-block',
               width: 14, height: 14, borderRadius: '50%',
-              border: '1.5px solid var(--muted)',
+              border: '1.5px solid var(--ink-muted)',
               flexShrink: 0,
             }} />
-            <span style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.5 }}>
+            <span style={{ fontSize: 13, color: 'var(--ink)', lineHeight: 1.5 }}>
               {task}
             </span>
           </div>
@@ -76,7 +76,7 @@ export default function OverflowList({ tasks, compact = false }: Props) {
       </div>
 
       {/* Footer hint */}
-      <p style={{ marginTop: 14, fontSize: 11, color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
+      <p style={{ marginTop: 14, fontSize: 11, color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
         <span>💡</span>
         Add these to tomorrow&apos;s brain dump to carry them forward.
       </p>

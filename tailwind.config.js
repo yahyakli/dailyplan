@@ -58,10 +58,10 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
-        heading: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular"],
-        arabic: ["var(--font-arabic)", "ui-sans-serif", "system-ui"],
+        sans: ["var(--type-body)", "sans-serif"],
+        heading: ["var(--type-display)", "Georgia", "serif"],
+        mono: ["var(--type-time)", "monospace"],
+        arabic: ["var(--type-arabic)", "Tahoma", "sans-serif"],
       },
       screens: {
         'xs': '320px',

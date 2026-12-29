@@ -68,7 +68,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {!isLoaded ? (
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
           {/* Navbar Skeleton */}
-          <div style={{ height: 56, borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 clamp(16px, 4vw, 24px)' }}>
+          <div style={{ height: 56, borderBottom: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 clamp(16px, 4vw, 24px)' }}>
             <div className="skeleton" style={{ width: 120, height: 28, borderRadius: 6 }} />
             <div className="skeleton" style={{ width: 200, height: 36, borderRadius: 18 }} />
           </div>

@@ -80,7 +80,7 @@ export default function ProfilePage() {
           ) : (
             <div style={{
               width: 56, height: 56, borderRadius: '50%',
-              background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
+              background: 'linear-gradient(135deg, var(--brand-color), var(--warm-accent))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 22, fontWeight: 700, color: '#fff', flexShrink: 0,
             }}>
@@ -91,7 +91,7 @@ export default function ProfilePage() {
             <h1 style={{ fontSize: 'clamp(20px, 5vw, 24px)', fontWeight: 800, letterSpacing: '-0.03em' }}>
               {session?.user?.name}
             </h1>
-            <p style={{ color: 'var(--muted)', fontSize: 13 }}>{session?.user?.email}</p>
+            <p style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{session?.user?.email}</p>
           </div>
         </div>
 
@@ -101,12 +101,12 @@ export default function ProfilePage() {
             { icon: <ClipboardList size={24} strokeWidth={1.5} />, label: t('profile.plansCreated'), value: data?.allTimePlans ?? '—' },
             { icon: <Flame size={24} strokeWidth={1.5} color="#f75c6a" />, label: t('profile.currentStreak'), value: data?.currentStreak != null ? `${data.currentStreak} ${t('profile.days')}` : '—' },
             { icon: <Zap size={24} strokeWidth={1.5} color="#f7be46" />, label: t('profile.bestStreak'), value: data?.longestStreak != null ? `${data.longestStreak} ${t('profile.days')}` : '—' },
-            { icon: <Sparkles size={24} strokeWidth={1.5} color="var(--accent)" />, label: t('profile.totalPoints'), value: data?.totalPoints?.toLocaleString() ?? '—' },
+            { icon: <Sparkles size={24} strokeWidth={1.5} color="var(--brand-color)" />, label: t('profile.totalPoints'), value: data?.totalPoints?.toLocaleString() ?? '—' },
           ].map(stat => (
             <div key={stat.label} className="glass" style={{ padding: '16px', borderRadius: 12, textAlign: 'center' }}>
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6, color: 'var(--muted)' }}>{stat.icon}</div>
-              <div style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: 20, marginBottom: 4 }}>{stat.value}</div>
-              <div style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{stat.label}</div>
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6, color: 'var(--ink-muted)' }}>{stat.icon}</div>
+              <div style={{ fontFamily: 'var(--type-body)', fontWeight: 700, fontSize: 20, marginBottom: 4 }}>{stat.value}</div>
+              <div style={{ fontSize: 11, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{stat.label}</div>
             </div>
           ))}
         </div>
@@ -114,10 +114,10 @@ export default function ProfilePage() {
         {/* Overall Badge Progress */}
         <div className="glass" style={{ padding: '16px 20px', borderRadius: 12, marginBottom: 24 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Trophy size={16} strokeWidth={2.5} color="var(--accent)" /> {t('profile.badges')}
+            <span style={{ fontFamily: 'var(--type-body)', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Trophy size={16} strokeWidth={2.5} color="var(--brand-color)" /> {t('profile.badges')}
             </span>
-            <span style={{ fontSize: 13, color: 'var(--muted)' }}>
+            <span style={{ fontSize: 13, color: 'var(--ink-muted)' }}>
               {unlockedCount} / {totalBadges}
             </span>
           </div>
@@ -127,7 +127,7 @@ export default function ProfilePage() {
           }}>
             <div className="progress-fill" style={{
               width: `${progressPercent}%`, height: '100%', borderRadius: 4,
-              background: 'linear-gradient(90deg, var(--accent), var(--accent-2))',
+              background: 'linear-gradient(90deg, var(--brand-color), var(--warm-accent))',
               transition: 'width 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
             }} />
           </div>
@@ -136,7 +136,7 @@ export default function ProfilePage() {
         {/* Badges by Category */}
         {Object.entries(BADGE_CATEGORIES).map(([key, category]) => (
           <div key={key} style={{ marginBottom: 24 }}>
-            <h2 style={{ fontFamily: 'Syne', fontSize: 14, fontWeight: 700, marginBottom: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <h2 style={{ fontFamily: 'var(--type-body)', fontSize: 14, fontWeight: 700, marginBottom: 10, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               {t(`badges.categories.${key}`) || category.label}
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 8 }}>
@@ -158,7 +158,7 @@ export default function ProfilePage() {
           </div>
         ))}
 
-        <p style={{ marginTop: 24, fontSize: 12, color: 'var(--muted)', textAlign: 'center' }}>
+        <p style={{ marginTop: 24, fontSize: 12, color: 'var(--ink-muted)', textAlign: 'center' }}>
           {t('profile.cta')}
         </p>
       </div>

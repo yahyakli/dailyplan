@@ -39,7 +39,7 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
         padding: '16px 18px',
         borderRadius: 12,
         background: 'none',
-        border: `1px solid ${isToday ? 'rgba(124,106,247,0.4)' : 'var(--border)'}`,
+        border: `1px solid ${isToday ? 'rgba(124,106,247,0.4)' : 'var(--line)'}`,
         cursor: 'pointer',
         textAlign: 'left',
         width: '100%',
@@ -47,11 +47,11 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
         animationDelay: `${index * 0.05}s`,
       }}
       onMouseEnter={e => {
-        e.currentTarget.style.borderColor = 'var(--accent)'
+        e.currentTarget.style.borderColor = 'var(--brand-color)'
         e.currentTarget.style.transform = 'translateY(-1px)'
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.borderColor = isToday ? 'rgba(124,106,247,0.4)' : 'var(--border)'
+        e.currentTarget.style.borderColor = isToday ? 'rgba(124,106,247,0.4)' : 'var(--line)'
         e.currentTarget.style.transform = 'translateY(0)'
       }}
     >
@@ -61,14 +61,14 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
         <div style={{
           minWidth: 44, height: 44, borderRadius: 8,
           background: isToday ? 'rgba(124,106,247,0.15)' : 'var(--surface)',
-          border: `1px solid ${isToday ? 'rgba(124,106,247,0.3)' : 'var(--border)'}`,
+          border: `1px solid ${isToday ? 'rgba(124,106,247,0.3)' : 'var(--line)'}`,
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
         }}>
-          <span style={{ fontSize: 16, fontFamily: 'Syne', fontWeight: 800, lineHeight: 1, color: isToday ? 'var(--accent)' : 'var(--text)' }}>
+          <span style={{ fontSize: 16, fontFamily: 'var(--type-body)', fontWeight: 800, lineHeight: 1, color: isToday ? 'var(--brand-color)' : 'var(--ink)' }}>
             {date.getDate()}
           </span>
-          <span style={{ fontSize: 9, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <span style={{ fontSize: 9, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             {date.toLocaleDateString('en-US', { month: 'short' })}
           </span>
         </div>
@@ -76,21 +76,21 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
         {/* Info */}
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
-            <span style={{ fontFamily: 'Syne', fontWeight: 600, fontSize: 14 }}>
+            <span style={{ fontFamily: 'var(--type-body)', fontWeight: 600, fontSize: 14 }}>
               {isToday ? 'Today' : date.toLocaleDateString('en-US', { weekday: 'long' })}
             </span>
             {isToday && (
-              <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 10, background: 'rgba(124,106,247,0.2)', color: 'var(--accent)', fontWeight: 600, fontFamily: 'Syne' }}>
+              <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 10, background: 'rgba(124,106,247,0.2)', color: 'var(--brand-color)', fontWeight: 600, fontFamily: 'var(--type-body)' }}>
                 TODAY
               </span>
             )}
             {isPerfect && (
-              <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10, padding: '2px 8px', borderRadius: 10, background: 'rgba(62,207,150,0.15)', color: '#3ecf96', fontWeight: 600, fontFamily: 'Syne' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10, padding: '2px 8px', borderRadius: 10, background: 'rgba(62,207,150,0.15)', color: '#3ecf96', fontWeight: 600, fontFamily: 'var(--type-body)' }}>
                 <Check size={12} strokeWidth={3} /> Perfect
               </span>
             )}
           </div>
-          <div style={{ fontSize: 12, color: 'var(--muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ fontSize: 12, color: 'var(--ink-muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <span>{plan.blocks.length} blocks</span>
             {plan.overflow.length > 0 && (
               <span style={{ color: '#f7c76a' }}>{plan.overflow.length} overflow</span>
@@ -102,7 +102,7 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
         </div>
 
         {/* Arrow */}
-        <span style={{ color: 'var(--muted)', marginTop: 2 }}><ChevronRight size={18} strokeWidth={2} /></span>
+        <span style={{ color: 'var(--ink-muted)', marginTop: 2 }}><ChevronRight size={18} strokeWidth={2} /></span>
       </div>
 
       {/* Category bar */}
@@ -114,7 +114,7 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
               title={`${cat} (${count})`}
               style={{
                 flex: count / total,
-                background: CATEGORY_COLORS[cat] || 'var(--border)',
+                background: CATEGORY_COLORS[cat] || 'var(--line)',
                 opacity: 0.7,
               }}
             />
@@ -125,10 +125,10 @@ export default function HistoryCard({ plan, onClick, index = 0 }: Props) {
       {/* Insight preview */}
       {plan.insight && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Lightbulb size={12} color="var(--accent)" style={{ flexShrink: 0 }} />
+          <Lightbulb size={12} color="var(--brand-color)" style={{ flexShrink: 0 }} />
           <p style={{
             flex: 1, minWidth: 0,
-            fontSize: 12, color: 'var(--muted)', lineHeight: 1.5,
+            fontSize: 12, color: 'var(--ink-muted)', lineHeight: 1.5,
             fontStyle: 'italic',
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
           }}>

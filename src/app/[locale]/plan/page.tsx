@@ -37,7 +37,7 @@ function PlanContent() {
     return (
       <div style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(24px, 5vw, 40px)' }} className="px-4 sm:px-6">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'Syne', marginBottom: 8 }}>Loading plan...</div>
+          <div style={{ fontSize: 14, color: 'var(--ink-muted)', fontFamily: 'var(--type-body)', marginBottom: 8 }}>Loading plan...</div>
           {[...Array(5)].map((_, i) => (
             <div key={i} className="skeleton" style={{ height: 72, animationDelay: `${i * 0.08}s` }} />
           ))}
@@ -51,17 +51,17 @@ function PlanContent() {
       <div style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(24px, 5vw, 40px)', textAlign: 'center' }} className="px-4 sm:px-6">
         <div className="fade-up" style={{ paddingTop: 60 }}>
           <div style={{ fontSize: 48, marginBottom: 20 }}>📅</div>
-          <h2 style={{ fontFamily: 'Syne', fontSize: 'clamp(20px, 5vw, 22px)', fontWeight: 700, marginBottom: 12 }}>No plan found</h2>
-          <p style={{ color: 'var(--muted)', fontSize: 'clamp(13px, 2.5vw, 14px)', marginBottom: 28 }}>
+          <h2 style={{ fontFamily: 'var(--type-body)', fontSize: 'clamp(20px, 5vw, 22px)', fontWeight: 700, marginBottom: 12 }}>No plan found</h2>
+          <p style={{ color: 'var(--ink-muted)', fontSize: 'clamp(13px, 2.5vw, 14px)', marginBottom: 28 }}>
             This plan doesn&apos;t exist or hasn&apos;t been created yet.
           </p>
           <button
             onClick={() => router.push('/')}
             style={{
               padding: '12px 24px',
-              background: 'linear-gradient(135deg, var(--accent), #9b8af7)',
+              background: 'linear-gradient(135deg, var(--brand-color), #9b8af7)',
               border: 'none', borderRadius: 8,
-              color: '#fff', fontFamily: 'Syne', fontWeight: 700,
+              color: '#fff', fontFamily: 'var(--type-body)', fontWeight: 700,
               fontSize: 14, cursor: 'pointer',
             }}
           >

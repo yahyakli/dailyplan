@@ -114,7 +114,7 @@ export default function BadgeUnlockToast({ badges, onDismiss }: BadgeUnlockToast
         <div className="badge-emoji-glow" style={{
           display: 'flex',
           justifyContent: 'center',
-          color: 'var(--accent)',
+          color: 'var(--brand-color)',
           marginBottom: 16,
         }}>
           <BadgeIcon name={badge.iconName} size={64} strokeWidth={1.5} />
@@ -123,7 +123,7 @@ export default function BadgeUnlockToast({ badges, onDismiss }: BadgeUnlockToast
         {/* Title */}
         <div style={{
           fontSize: 11,
-          fontFamily: 'Syne',
+          fontFamily: 'var(--type-body)',
           fontWeight: 600,
           textTransform: 'uppercase',
           letterSpacing: '0.12em',
@@ -136,7 +136,7 @@ export default function BadgeUnlockToast({ badges, onDismiss }: BadgeUnlockToast
         {/* Badge name */}
         <div style={{
           fontSize: 22,
-          fontFamily: 'Syne',
+          fontFamily: 'var(--type-body)',
           fontWeight: 800,
           letterSpacing: '-0.02em',
           marginBottom: 8,

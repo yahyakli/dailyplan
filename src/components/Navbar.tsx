@@ -2,7 +2,7 @@
 import { signOut, useSession } from 'next-auth/react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Calendar, History, Trophy, Medal, User, Settings, TrendingUp } from 'lucide-react'
+import { Menu, X, Calendar, CalendarDays, History, Trophy, Medal, User, Settings, TrendingUp } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -59,7 +59,7 @@ export default function Navbar() {
   ) : session?.user?.name ? (
     <div style={{
       width: 28, height: 28, borderRadius: '50%',
-      background: 'linear-gradient(135deg, var(--accent), var(--primary))',
+      background: 'linear-gradient(135deg, var(--brand-color), var(--brand-color))',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontSize: 12, fontWeight: 700, color: '#fff', flexShrink: 0,
     }}>
@@ -73,7 +73,7 @@ export default function Navbar() {
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        borderBottom: '1px solid var(--border)',
+        borderBottom: '1px solid var(--line)',
         background: 'hsl(var(--background) / 0.85)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
@@ -86,9 +86,10 @@ export default function Navbar() {
       }}>
         {/* Logo */}
         <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-          <span style={{ fontSize: 'clamp(16px, 4vw, 20px)', fontFamily: 'var(--font-sans)', fontWeight: 800, letterSpacing: '-0.03em' }}>
+          <span style={{ fontSize: 'clamp(16px, 4vw, 20px)', fontFamily: 'var(--type-body)', fontWeight: 800, letterSpacing: '-0.03em' }}>
+            <CalendarDays size={20} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-3px', marginInlineEnd: 6, color: 'var(--brand-color)' }} />
             <span className="gradient-text">daily</span>
-            <span style={{ color: 'var(--foreground)' }}>plan</span>
+            <span style={{ color: 'var(--ink)' }}>plan</span>
           </span>
         </Link>
 
@@ -109,10 +110,10 @@ export default function Navbar() {
                 onClick={() => setProfileMenuOpen(!profileMenuOpen)}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8,
-                  background: 'var(--muted)',
-                  border: '1px solid var(--border)',
+                  background: 'var(--surface-muted)',
+                  border: '1px solid var(--line)',
                   borderRadius: 24, padding: '4px 12px 4px 6px',
-                  cursor: 'pointer', color: 'var(--foreground)',
+                  cursor: 'pointer', color: 'var(--ink)',
                 }}
               >
                 {avatarEl}
@@ -140,11 +141,11 @@ export default function Navbar() {
                     style={{
                       width: '100%', padding: '8px 12px', textAlign: isRtl ? 'right' : 'left',
                       background: 'none', border: 'none',
-                      color: 'var(--muted)',
+                      color: 'var(--ink-muted)',
                       cursor: 'pointer', borderRadius: 6, fontSize: 13,
                     }}
-                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--foreground)')}
-                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--ink)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--ink-muted)')}
                   >
                     {t('nav.signOut')}
                   </button>
@@ -154,10 +155,10 @@ export default function Navbar() {
           ) : (
             <Link href="/auth/signin" style={{
               marginLeft: 8, padding: 'clamp(6px, 1.5vw, 7px) clamp(12px, 3vw, 18px)',
-              background: 'linear-gradient(135deg, var(--accent), #9b8af7)',
+              background: 'linear-gradient(135deg, var(--brand-color), #9b8af7)',
               borderRadius: 8, color: '#fff', fontSize: 'clamp(12px, 2.5vw, 13px)',
               fontWeight: 600, textDecoration: 'none',
-              fontFamily: 'Syne',
+              fontFamily: 'var(--type-body)',
             }}>
               {t('nav.signIn')}
             </Link>
@@ -180,10 +181,10 @@ export default function Navbar() {
           ) : !session ? (
             <Link href="/auth/signin" style={{
               padding: '5px 12px',
-              background: 'linear-gradient(135deg, var(--accent), #9b8af7)',
+              background: 'linear-gradient(135deg, var(--brand-color), #9b8af7)',
               borderRadius: 7, color: '#fff', fontSize: 12,
               fontWeight: 600, textDecoration: 'none',
-              fontFamily: 'Syne', whiteSpace: 'nowrap',
+              fontFamily: 'var(--type-body)', whiteSpace: 'nowrap',
             }}>
               {t('nav.signIn')}
             </Link>
@@ -196,7 +197,7 @@ export default function Navbar() {
               background: isDark ? 'rgba(255,255,255,0.06)' : '#efefff',
               border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : '#d1d1e0'}`,
               borderRadius: 8, padding: 7,
-              cursor: 'pointer', color: 'var(--foreground)',
+              cursor: 'pointer', color: 'var(--ink)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'background 0.15s',
             }}
@@ -250,10 +251,10 @@ export default function Navbar() {
             }}>
               {avatarEl}
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--foreground)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {session.user?.name}
                 </div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: 11, color: 'var(--ink-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {session.user?.email}
                 </div>
               </div>
@@ -303,7 +304,7 @@ export default function Navbar() {
                   border: '1px solid rgba(247,92,106,0.2)',
                   color: '#f75c6a',
                   cursor: 'pointer', borderRadius: 10, fontSize: 13,
-                  fontWeight: 600, fontFamily: 'Syne',
+                  fontWeight: 600, fontFamily: 'var(--type-body)',
                   transition: 'background 0.15s',
                 }}
               >
@@ -320,7 +321,7 @@ export default function Navbar() {
 function NavLink({ href, children, active }: { href: string; children: React.ReactNode; active?: boolean }) {
   return (
     <Link href={href} style={{
-      color: active ? 'var(--foreground)' : 'var(--muted)',
+      color: active ? 'var(--ink)' : 'var(--ink-muted)',
       background: active ? 'rgba(124,106,247,0.08)' : 'transparent',
       fontSize: 13, fontWeight: active ? 600 : 500,
       padding: '6px 12px', borderRadius: 8, textDecoration: 'none',
@@ -329,13 +330,13 @@ function NavLink({ href, children, active }: { href: string; children: React.Rea
     }}
       onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => {
         if (!active) {
-          e.currentTarget.style.color = 'var(--foreground)'
+          e.currentTarget.style.color = 'var(--ink)'
           e.currentTarget.style.background = 'rgba(124,106,247,0.04)'
         }
       }}
       onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => {
         if (!active) {
-          e.currentTarget.style.color = 'var(--muted)'
+          e.currentTarget.style.color = 'var(--ink-muted)'
           e.currentTarget.style.background = 'transparent'
         }
       }}
@@ -348,7 +349,7 @@ function NavLink({ href, children, active }: { href: string; children: React.Rea
 function MobileNavLink({ href, children, onClick, icon, active }: { href: string; children: React.ReactNode; onClick: () => void; icon?: React.ReactNode; active?: boolean }) {
   return (
     <Link href={href} onClick={onClick} style={{
-      color: active ? 'var(--accent)' : 'var(--foreground)', 
+      color: active ? 'var(--brand-color)' : 'var(--ink)', 
       background: active ? 'rgba(124,106,247,0.08)' : 'transparent',
       fontSize: 14, fontWeight: active ? 700 : 500,
       padding: '12px 14px', borderRadius: 12, textDecoration: 'none',
@@ -365,7 +366,7 @@ function MobileNavLink({ href, children, onClick, icon, active }: { href: string
       {icon && (
         <span style={{ 
           display: 'flex', alignItems: 'center', justifyContent: 'center', width: 22, flexShrink: 0, 
-          color: active ? 'var(--accent)' : 'var(--muted)' 
+          color: active ? 'var(--brand-color)' : 'var(--ink-muted)' 
         }}>
           {icon}
         </span>
@@ -379,12 +380,12 @@ function DropdownLink({ href, children, onClick }: { href: string; children: Rea
   return (
     <Link href={href} onClick={onClick} style={{
       display: 'block', width: '100%', padding: '8px 12px', textAlign: 'left',
-      color: 'var(--muted)', fontWeight: 500,
+      color: 'var(--ink-muted)', fontWeight: 500,
       textDecoration: 'none', borderRadius: 6, fontSize: 13,
       transition: 'color 0.15s, background 0.15s',
     }}
-      onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'var(--foreground)'; e.currentTarget.style.background = 'rgba(124,106,247,0.05)' }}
-      onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'var(--muted)'; e.currentTarget.style.background = 'transparent' }}
+      onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'var(--ink)'; e.currentTarget.style.background = 'rgba(124,106,247,0.05)' }}
+      onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'var(--ink-muted)'; e.currentTarget.style.background = 'transparent' }}
     >
       {children}
     </Link>

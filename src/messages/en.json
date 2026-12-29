@@ -245,5 +245,15 @@
     "clear": "Clear worksheet",
     "confirmClear": "Clear all local pilot responses?",
     "cleared": "Worksheet cleared."
+  },
+  "design": {
+    "homeTitle": "Make room for your day.",
+    "homeSubtitle": "Capture what needs doing, set your commitments, and turn the rest into a workable schedule.",
+    "guideTitle": "A day at a glance",
+    "guideIntro": "An example of how tasks can fit around a fixed commitment.",
+    "guideFocus": "Focused work",
+    "guideMeeting": "Fixed appointment",
+    "guideAdmin": "Admin tasks",
+    "guideNote": "Use [high] or [critical] for important tasks. Replan remaining work whenever your day changes."
   }
 }

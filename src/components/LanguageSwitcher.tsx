@@ -53,18 +53,18 @@ export default function LanguageSwitcher({ align, direction = 'down' }: { align?
           gap: 5,
           background: 'none',
           border: 'none',
-          color: 'var(--muted)',
+          color: 'var(--ink-muted)',
           cursor: 'pointer',
           padding: '6px 10px',
           borderRadius: 6,
           fontSize: 13,
           fontWeight: 600,
-          fontFamily: 'Syne',
+          fontFamily: 'var(--type-body)',
           letterSpacing: '0.04em',
           transition: 'color 0.15s',
         }}
-        onMouseEnter={e => (e.currentTarget.style.color = 'var(--text)')}
-        onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
+        onMouseEnter={e => (e.currentTarget.style.color = 'var(--ink)')}
+        onMouseLeave={e => (e.currentTarget.style.color = 'var(--ink-muted)')}
         aria-label={`Switch language, currently ${localeFullNames[locale]}`}
       >
         <span style={{ display: 'flex', alignItems: 'center' }}><Globe size={14} strokeWidth={2} /></span>
@@ -78,7 +78,7 @@ export default function LanguageSwitcher({ align, direction = 'down' }: { align?
             ...(align ? { [align]: 0 } : { [isRtl ? 'left' : 'right']: 0 }),
             ...(direction === 'up' ? { bottom: 'calc(100% + 8px)' } : { top: 'calc(100% + 8px)' }),
             background: 'var(--surface)',
-            border: '1px solid var(--border)',
+            border: '1px solid var(--line)',
             borderRadius: 10,
             padding: 4,
             minWidth: 150,
@@ -96,7 +96,7 @@ export default function LanguageSwitcher({ align, direction = 'down' }: { align?
                 textAlign: 'left',
                 background: locale === lng ? 'rgba(124, 106, 247, 0.1)' : 'none',
                 border: 'none',
-                color: locale === lng ? 'var(--accent)' : 'var(--muted)',
+                color: locale === lng ? 'var(--brand-color)' : 'var(--ink-muted)',
                 cursor: 'pointer',
                 borderRadius: 6,
                 fontSize: 13,
@@ -108,19 +108,19 @@ export default function LanguageSwitcher({ align, direction = 'down' }: { align?
               }}
               onMouseEnter={e => {
                 if (locale !== lng) {
-                  (e.currentTarget as HTMLButtonElement).style.color = 'var(--text)'
+                  (e.currentTarget as HTMLButtonElement).style.color = 'var(--ink)'
                 }
               }}
               onMouseLeave={e => {
                 if (locale !== lng) {
-                  (e.currentTarget as HTMLButtonElement).style.color = 'var(--muted)'
+                  (e.currentTarget as HTMLButtonElement).style.color = 'var(--ink-muted)'
                 }
               }}
             >
               <span style={{
-                fontSize: 11, fontWeight: 700, fontFamily: 'Syne',
+                fontSize: 11, fontWeight: 700, fontFamily: 'var(--type-body)',
                 letterSpacing: '0.05em', minWidth: 24,
-                color: locale === lng ? 'var(--accent)' : 'var(--muted)',
+                color: locale === lng ? 'var(--brand-color)' : 'var(--ink-muted)',
               }}>
                 {localeLabels[lng]}
               </span>

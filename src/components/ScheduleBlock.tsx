@@ -51,10 +51,10 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  'deep-work': 'var(--accent)',
+  'deep-work': 'var(--brand-color)',
   communication: '#0fa8d8',
   admin: '#8888a0',
-  personal: 'var(--accent-2)',
+  personal: 'var(--warm-accent)',
   break: '#f7be46',
 }
 
@@ -164,8 +164,8 @@ export default function ScheduleBlock({
 
   // Get status-based styles
   const getStatusColor = () => {
-    if (isSkipped) return 'var(--muted)'
-    if (isDone) return 'var(--accent)'
+    if (isSkipped) return 'var(--ink-muted)'
+    if (isDone) return 'var(--brand-color)'
     if (isInProgress) return CATEGORY_COLORS[block.category]
     return CATEGORY_COLORS[block.category]
   }
@@ -195,9 +195,9 @@ export default function ScheduleBlock({
               gap: 4,
               padding: '6px 12px',
               background: 'transparent',
-              border: `2px solid ${isLocked ? 'var(--border)' : (CATEGORY_COLORS.break + '40')}`,
+              border: `2px solid ${isLocked ? 'var(--line)' : (CATEGORY_COLORS.break + '40')}`,
               borderRadius: 6,
-              color: isLocked ? 'var(--muted)' : CATEGORY_COLORS.break,
+              color: isLocked ? 'var(--ink-muted)' : CATEGORY_COLORS.break,
               fontSize: 11,
               fontWeight: 600,
               cursor: isLocked ? 'not-allowed' : 'pointer',
@@ -228,7 +228,7 @@ export default function ScheduleBlock({
               width: 22,
               height: 22,
               borderRadius: '50%',
-              background: 'var(--accent)',
+              background: 'var(--brand-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -243,7 +243,7 @@ export default function ScheduleBlock({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: 'var(--muted)',
+                color: 'var(--ink-muted)',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
@@ -270,10 +270,10 @@ export default function ScheduleBlock({
             gap: 6,
             padding: '4px 10px',
             background: 'rgba(128, 128, 128, 0.1)',
-            border: '1px solid var(--border)',
+            border: '1px solid var(--line)',
             borderRadius: 6,
             fontSize: 11,
-            color: 'var(--muted)',
+            color: 'var(--ink-muted)',
             fontWeight: 500,
           }}
         >
@@ -296,7 +296,7 @@ export default function ScheduleBlock({
                 background: 'var(--bg)',
                 borderRadius: 3,
                 overflow: 'hidden',
-                border: '1px solid var(--border)',
+                border: '1px solid var(--line)',
               }}
             >
               <div
@@ -318,7 +318,7 @@ export default function ScheduleBlock({
                 onClick={handleComplete}
                 style={{
                   padding: '6px 12px',
-                  background: 'var(--accent)',
+                  background: 'var(--brand-color)',
                   border: 'none',
                   borderRadius: 6,
                   color: '#fff',
@@ -339,9 +339,9 @@ export default function ScheduleBlock({
                 style={{
                   padding: '6px',
                   background: 'var(--surface)',
-                  border: '1px solid var(--border)',
+                  border: '1px solid var(--line)',
                   borderRadius: 6,
-                  color: showOptions ? 'var(--accent)' : 'var(--muted)',
+                  color: showOptions ? 'var(--brand-color)' : 'var(--ink-muted)',
                   cursor: 'pointer',
                 }}
                 title="Options"
@@ -354,9 +354,9 @@ export default function ScheduleBlock({
                 style={{
                   padding: '6px',
                   background: 'var(--surface)',
-                  border: '1px solid var(--border)',
+                  border: '1px solid var(--line)',
                   borderRadius: 6,
-                  color: 'var(--muted)',
+                  color: 'var(--ink-muted)',
                   cursor: 'pointer',
                 }}
                 title="Undo start"
@@ -373,7 +373,7 @@ export default function ScheduleBlock({
                 padding: '12px', 
                 background: 'var(--bg)', 
                 borderRadius: 8, 
-                border: '1px solid var(--border)',
+                border: '1px solid var(--line)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
@@ -381,10 +381,10 @@ export default function ScheduleBlock({
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   {t('block.trackProgress')}
                 </span>
-                <span style={{ fontSize: 10, color: 'var(--muted)' }}>
+                <span style={{ fontSize: 10, color: 'var(--ink-muted)' }}>
                   {t('block.dragNote')}
                 </span>
               </div>
@@ -401,8 +401,8 @@ export default function ScheduleBlock({
                       fontSize: 10,
                       fontWeight: 700,
                       background: localPercentage === pct ? CATEGORY_COLORS[block.category] : 'var(--surface)',
-                      color: localPercentage === pct ? '#fff' : 'var(--text)',
-                      border: '1px solid var(--border)',
+                      color: localPercentage === pct ? '#fff' : 'var(--ink)',
+                      border: '1px solid var(--line)',
                       borderRadius: 4,
                       cursor: 'pointer',
                       transition: 'all 0.15s',
@@ -414,15 +414,15 @@ export default function ScheduleBlock({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Timer size={12} color="var(--muted)" />
-                <span style={{ fontSize: 11, color: 'var(--muted)' }}>
+                <Timer size={12} color="var(--ink-muted)" />
+                <span style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
                   {t('block.trackNote')}
                 </span>
               </div>
 
-              <div style={{ height: 1, background: 'var(--border)', opacity: 0.5, margin: '2px 0' }} />
+              <div style={{ height: 1, background: 'var(--line)', opacity: 0.5, margin: '2px 0' }} />
               
-              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 {t('block.notes')}
               </span>
               <textarea
@@ -434,9 +434,9 @@ export default function ScheduleBlock({
                   width: '100%',
                   padding: '8px',
                   background: 'var(--surface)',
-                  border: '1px solid var(--border)',
+                  border: '1px solid var(--line)',
                   borderRadius: 6,
-                  color: 'var(--text)',
+                  color: 'var(--ink)',
                   fontSize: 12,
                   resize: 'none',
                   outline: 'none',
@@ -451,7 +451,7 @@ export default function ScheduleBlock({
     // Pending state: If locked, hide controls to reduce noise
     if (isLocked) {
       return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--muted)', opacity: 0.5 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-muted)', opacity: 0.5 }}>
           <Lock size={12} />
           <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.02em' }}>{t('block.nextUp')}</span>
         </div>
@@ -493,9 +493,9 @@ export default function ScheduleBlock({
             width: 36,
             height: 36,
             background: 'var(--bg)',
-            border: '1px solid var(--border)',
+            border: '1px solid var(--line)',
             borderRadius: 8,
-            color: 'var(--muted)',
+            color: 'var(--ink-muted)',
             cursor: 'pointer',
           }}
         >
@@ -510,7 +510,7 @@ export default function ScheduleBlock({
     <div
       className={`fade-up card-${block.category}`}
       style={{
-        border: '1px solid var(--border)',
+        border: '1px solid var(--line)',
         borderLeft: `4px solid ${getStatusColor()}`,
         borderRadius: 12,
         padding: '16px',
@@ -542,12 +542,12 @@ export default function ScheduleBlock({
           <div style={{ flex: 1, minWidth: 0 }}>
             <span
               style={{
-                fontFamily: 'Syne',
+                fontFamily: 'var(--type-body)',
                 fontWeight: 700,
                 fontSize: 15,
                 lineHeight: 1.3,
                 textDecoration: isDone ? 'line-through' : 'none',
-                color: isDone ? 'var(--muted)' : 'var(--text)',
+                color: isDone ? 'var(--ink-muted)' : 'var(--ink)',
                 opacity: isLocked ? 0.6 : 1,
               }}
             >
@@ -564,7 +564,7 @@ export default function ScheduleBlock({
                   background: CATEGORY_COLORS[block.category] 
                 }} 
               />
-              <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 {block.category}
               </span>
             </div>
@@ -572,10 +572,10 @@ export default function ScheduleBlock({
 
           {/* Time badge */}
           <div style={{ flexShrink: 0, textAlign: 'right' }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--text)', fontFamily: 'Syne', opacity: isLocked ? 0.4 : 1 }}>
+            <div className="schedule-time" style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink)', opacity: isLocked ? 0.4 : 1 }}>
               {block.startTime}
             </div>
-            <div style={{ fontSize: 10, color: 'var(--muted)', fontWeight: 600 }}>
+            <div style={{ fontSize: 10, color: 'var(--ink-muted)', fontWeight: 600 }}>
               {formatDuration(block.startTime, block.endTime)}
             </div>
           </div>
@@ -590,11 +590,11 @@ export default function ScheduleBlock({
           <p
             style={{
               fontSize: 12,
-              color: 'var(--muted)',
+              color: 'var(--ink-muted)',
               fontStyle: 'italic',
               marginTop: 10,
               paddingLeft: 10,
-              borderLeft: '2px solid var(--border)',
+              borderLeft: '2px solid var(--line)',
             }}
           >
             “{progress.notes}”
@@ -602,7 +602,7 @@ export default function ScheduleBlock({
         )}
 
         {block.notes && !isInProgress && !isDone && !isLocked && (
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5, opacity: 0.8 }}>
+          <p style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 10, lineHeight: 1.5, opacity: 0.8 }}>
             {block.notes}
           </p>
         )}

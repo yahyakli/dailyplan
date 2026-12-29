@@ -34,7 +34,7 @@ export default function LeaderboardTable({ entries, currentUserId }: {
               {RankIcon ? (
                 <RankIcon size={22} color={rankColor} strokeWidth={2.5} />
               ) : (
-                <span style={{ fontSize: 13, fontFamily: 'Syne', fontWeight: 700, color: 'var(--muted)' }}>
+                <span style={{ fontSize: 13, fontFamily: 'var(--type-body)', fontWeight: 700, color: 'var(--ink-muted)' }}>
                   #{entry.rank}
                 </span>
               )}
@@ -57,11 +57,11 @@ export default function LeaderboardTable({ entries, currentUserId }: {
             {/* Name + badges */}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontFamily: 'Syne', fontWeight: 600, fontSize: 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ fontFamily: 'var(--type-body)', fontWeight: 600, fontSize: 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {entry.name}
-                  {isMe && <span style={{ color: 'var(--accent)', marginLeft: 6, fontSize: 12 }}>({t('leaderboard.you')})</span>}
+                  {isMe && <span style={{ color: 'var(--brand-color)', marginLeft: 6, fontSize: 12 }}>({t('leaderboard.you')})</span>}
                 </span>
-                <span style={{ display: 'flex', gap: 4, color: 'var(--accent)' }}>
+                <span style={{ display: 'flex', gap: 4, color: 'var(--brand-color)' }}>
                   {entry.topBadges?.map(bid => (
                     <span key={bid} title={BADGES[bid]?.label} style={{ display: 'flex', alignItems: 'center' }}>
                       <BadgeIcon name={BADGES[bid]?.iconName} size={14} strokeWidth={2.5} />
@@ -79,10 +79,10 @@ export default function LeaderboardTable({ entries, currentUserId }: {
 
             {/* Points */}
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: 18, background: 'linear-gradient(135deg, var(--accent), var(--accent-2))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <div style={{ fontFamily: 'var(--type-body)', fontWeight: 800, fontSize: 18, background: 'linear-gradient(135deg, var(--brand-color), var(--warm-accent))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 {(entry.totalPoints ?? 0).toLocaleString()}
               </div>
-              <div style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('leaderboard.pts')}</div>
+              <div style={{ fontSize: 10, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('leaderboard.pts')}</div>
             </div>
           </div>
         )
@@ -93,7 +93,7 @@ export default function LeaderboardTable({ entries, currentUserId }: {
 
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <span style={{ fontSize: 11, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+    <span style={{ fontSize: 11, color: 'var(--ink-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
       {value} <span style={{ opacity: 0.6 }}>{label}</span>
     </span>
   )

@@ -78,7 +78,7 @@ export default function BadgesPage() {
           }}>
             🏅 {t('badges.title') || 'Badges'}
           </h1>
-          <p style={{ color: 'var(--muted)', fontSize: 'clamp(13px, 2.5vw, 15px)' }}>
+          <p style={{ color: 'var(--ink-muted)', fontSize: 'clamp(13px, 2.5vw, 15px)' }}>
             {t('badges.subtitle') || 'Earn badges by creating plans, building streaks, and mastering your schedule.'}
           </p>
         </div>
@@ -91,18 +91,18 @@ export default function BadgesPage() {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <div>
-              <span style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: 18 }}>
+              <span style={{ fontFamily: 'var(--type-body)', fontWeight: 700, fontSize: 18 }}>
                 {unlockedCount}
               </span>
-              <span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>
+              <span style={{ fontSize: 14, color: 'var(--ink-muted)', marginLeft: 4 }}>
                 / {totalBadges} {t('badges.unlocked') || 'unlocked'}
               </span>
             </div>
             <span style={{
-              fontFamily: 'Syne',
+              fontFamily: 'var(--type-body)',
               fontWeight: 700,
               fontSize: 14,
-              color: 'var(--accent)',
+              color: 'var(--brand-color)',
             }}>
               {progressPercent}%
             </span>
@@ -115,7 +115,7 @@ export default function BadgesPage() {
               width: `${progressPercent}%`,
               height: '100%',
               borderRadius: 5,
-              background: 'linear-gradient(90deg, var(--accent), var(--accent-2))',
+              background: 'linear-gradient(90deg, var(--brand-color), var(--warm-accent))',
               transition: 'width 1s cubic-bezier(0.4, 0, 0.2, 1)',
             }} />
           </div>
@@ -125,8 +125,8 @@ export default function BadgesPage() {
         {nextBadge && (
           <div style={{ marginBottom: 28 }}>
             <h2 style={{
-              fontFamily: 'Syne', fontSize: 12, fontWeight: 700,
-              color: 'var(--accent)', textTransform: 'uppercase',
+              fontFamily: 'var(--type-body)', fontSize: 12, fontWeight: 700,
+              color: 'var(--brand-color)', textTransform: 'uppercase',
               letterSpacing: '0.08em', marginBottom: 10,
             }}>
               {t('badges.nextUp') || '⚡ Next up'}
@@ -153,13 +153,13 @@ export default function BadgesPage() {
             <div key={key} style={{ marginBottom: 28 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                 <h2 style={{
-                  fontFamily: 'Syne', fontSize: 14, fontWeight: 700,
-                  color: 'var(--muted)', textTransform: 'uppercase',
+                  fontFamily: 'var(--type-body)', fontSize: 14, fontWeight: 700,
+                  color: 'var(--ink-muted)', textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                 }}>
                   {t(`badges.categories.${key}`) || category.label}
                 </h2>
-                <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
                   {categoryUnlocked}/{category.ids.length}
                 </span>
               </div>
@@ -192,7 +192,7 @@ export default function BadgesPage() {
           border: '1px solid rgba(124,106,247,0.1)',
         }}>
           <div style={{ fontSize: 28, marginBottom: 8 }}>🚀</div>
-          <p style={{ fontSize: 14, color: 'var(--muted)', maxWidth: 340, margin: '0 auto', lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: 'var(--ink-muted)', maxWidth: 340, margin: '0 auto', lineHeight: 1.6 }}>
             {t('badges.cta') || 'Keep creating plans to unlock all badges and become the ultimate planner!'}
           </p>
         </div>

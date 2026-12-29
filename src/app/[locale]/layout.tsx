@@ -2,6 +2,11 @@ import type { Metadata } from 'next'
 import { Providers } from './providers'
 import Navbar from '@/components/Navbar'
 import JsonLd from '@/components/JsonLd'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/fraunces/wght.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+import '@fontsource-variable/noto-sans-arabic'
 import '../globals.css'
 import { getMessages } from 'next-intl/server';
 import { locales } from '@/i18n/config';
@@ -67,7 +72,7 @@ export default async function RootLayout({
   const isRtl = locale === 'ar';
 
   return (
-    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning className="font-sans">
+    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <body suppressHydrationWarning className={locale === 'ar' ? 'font-arabic' : 'font-sans'}>
         <Providers messages={messages} locale={locale}>
           <JsonLd />

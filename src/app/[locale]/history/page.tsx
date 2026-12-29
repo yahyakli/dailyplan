@@ -65,22 +65,22 @@ export default function HistoryPage() {
   return (
     <div style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(24px, 5vw, 40px)' }} className="px-4 sm:px-6">
       <div className="fade-up">
-        <p style={{ fontSize: 12, fontFamily: 'Syne', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted)', marginBottom: 8 }}>
+        <p style={{ fontSize: 12, fontFamily: 'var(--type-body)', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-muted)', marginBottom: 8 }}>
           {session ? t('history.yourPlans') : t('history.recentLocal')}
         </p>
         <h1 style={{ fontSize: 'clamp(24px, 7vw, 30px)', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 32 }}>{t('history.title')}</h1>
 
         {!session && (
-          <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(124,106,247,0.08)', border: '1px solid rgba(124,106,247,0.2)', marginBottom: 24, fontSize: 13, color: 'var(--muted)' }}>
+          <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(124,106,247,0.08)', border: '1px solid rgba(124,106,247,0.2)', marginBottom: 24, fontSize: 13, color: 'var(--ink-muted)' }}>
             {t('history.guestNotice')}{' '}
-          <Link href="/auth/signup" style={{ color: 'var(--accent)' }}>{t('history.guestSignup')}</Link>{' '}{t('history.guestSignupSuffix')}
+          <Link href="/auth/signup" style={{ color: 'var(--brand-color)' }}>{t('history.guestSignup')}</Link>{' '}{t('history.guestSignupSuffix')}
           </div>
         )}
 
         {plans.length === 0 && !loading ? (
-          <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--muted)' }}>
+          <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--ink-muted)' }}>
             <CalendarDays size={48} strokeWidth={1} style={{ margin: '0 auto 16px', opacity: 0.5 }} />
-            <p style={{ fontSize: 15 }}>{t('history.empty')} <Link href="/" style={{ color: 'var(--accent)' }}>{t('history.createFirst')}</Link></p>
+            <p style={{ fontSize: 15 }}>{t('history.empty')} <Link href="/" style={{ color: 'var(--brand-color)' }}>{t('history.createFirst')}</Link></p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

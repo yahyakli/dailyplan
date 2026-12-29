@@ -188,3 +188,190 @@ html[dir="rtl"] textarea {
 .badge-card-locked:hover {
   opacity: 0.7 !important;
 }
+
+/* DailyPlan typography and color system */
+@layer base {
+  :root {
+    --type-body: "Manrope Variable", "Noto Sans Arabic Variable", sans-serif;
+    --type-display: "Fraunces Variable", "Noto Sans Arabic Variable", Georgia, serif;
+    --type-time: "IBM Plex Mono", "Noto Sans Arabic Variable", monospace;
+    --type-arabic: "Noto Sans Arabic Variable", Tahoma, sans-serif;
+    --background: 42 30% 97%;
+    --foreground: 164 25% 15%;
+    --card: 42 35% 99%;
+    --card-foreground: 164 25% 15%;
+    --popover: 42 35% 99%;
+    --popover-foreground: 164 25% 15%;
+    --primary: 170 65% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 158 22% 91%;
+    --secondary-foreground: 170 55% 21%;
+    --muted: 40 18% 92%;
+    --muted-foreground: 160 12% 36%;
+    --accent: 167 48% 36%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 70% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 155 15% 83%;
+    --input: 155 15% 83%;
+    --ring: 170 65% 25%;
+    --success: 155 58% 30%;
+    --warning: 35 82% 39%;
+    --ink: hsl(var(--foreground));
+    --ink-muted: hsl(var(--muted-foreground));
+    --line: hsl(var(--border));
+    --surface: hsl(var(--card));
+    --surface-muted: hsl(var(--muted));
+    --brand-color: hsl(var(--primary));
+    --warm-accent: #aa5919;
+    --bg: hsl(var(--background));
+    --text: hsl(var(--foreground));
+    --accent-2: #aa5919;
+    --personal: #8b5e34;
+    --communication: #246d80;
+    --admin: #64716d;
+    --break: #4e7752;
+    --deep-work: hsl(var(--primary));
+    --font-sans: var(--type-body);
+    --font-mono: var(--type-time);
+    --font-arabic: var(--type-arabic);
+  }
+  .dark {
+    --background: 166 19% 10%;
+    --foreground: 42 25% 94%;
+    --card: 165 19% 14%;
+    --card-foreground: 42 25% 94%;
+    --popover: 165 19% 14%;
+    --popover-foreground: 42 25% 94%;
+    --primary: 158 49% 65%;
+    --primary-foreground: 166 35% 12%;
+    --secondary: 165 20% 21%;
+    --secondary-foreground: 158 35% 85%;
+    --muted: 165 15% 20%;
+    --muted-foreground: 155 13% 70%;
+    --accent: 158 45% 58%;
+    --accent-foreground: 166 35% 12%;
+    --border: 165 14% 29%;
+    --input: 165 14% 29%;
+    --ring: 158 49% 65%;
+    --destructive: 4 75% 62%;
+    --destructive-foreground: 166 35% 12%;
+    --success: 155 50% 58%;
+    --warning: 38 85% 64%;
+    --warm-accent: #efb772;
+    --accent-2: #efb772;
+    --personal: #efb772;
+    --communication: #83c9d4;
+    --admin: #a8b7b0;
+    --break: #9cc99e;
+  }
+  html[dir="rtl"] {
+    --type-body: "Noto Sans Arabic Variable", Tahoma, sans-serif;
+    --type-display: "Noto Sans Arabic Variable", Tahoma, sans-serif;
+  }
+  body {
+    font-family: var(--type-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+.planner-layout {
+  width: min(100%, 1160px);
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px);
+}
+.planner-layout--capture {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, .85fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 88px);
+}
+.planner-intro { margin-block-end: 30px; }
+.planner-title {
+  font-family: var(--type-display);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  color: var(--ink);
+  margin-block-end: 14px;
+}
+html[dir="rtl"] .planner-title { letter-spacing: 0; line-height: 1.4; }
+.planner-intro p { color: var(--ink-muted); max-width: 48ch; font-size: 1rem; }
+.planner-guide {
+  position: sticky;
+  top: 88px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 30px);
+}
+.planner-guide h2 {
+  font-family: var(--type-display);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-block-end: 8px;
+}
+.planner-guide p { color: var(--ink-muted); font-size: .9rem; }
+.guide-timeline { margin-block: 22px; display: grid; gap: 8px; }
+.guide-block {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border-inline-start: 4px solid var(--brand-color);
+  border-radius: 8px;
+  padding: 12px;
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+.guide-block:nth-child(2) { border-color: var(--warm-accent); }
+.guide-block:nth-child(3) { border-color: hsl(var(--success)); }
+.guide-time, .schedule-time {
+  font-family: var(--type-time);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.guide-time { font-size: .8rem; }
+.guide-block strong { font-size: .9rem; font-weight: 700; }
+.guide-note { border-top: 1px solid var(--line); padding-block-start: 16px; }
+.capture-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 30px);
+}
+.capture-form textarea {
+  background: hsl(var(--background));
+  min-height: 150px;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+.capture-form label { color: var(--ink); }
+.capture-form .capture-section-title {
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.schedule-layout { max-width: 800px; }
+.gradient-text { background: none; color: var(--brand-color); -webkit-text-fill-color: currentColor; }
+@media (max-width: 800px) {
+  .planner-layout--capture { grid-template-columns: minmax(0, 1fr); }
+  .planner-guide { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -53,26 +53,26 @@ export default function AuthGate({ children, soft = false, message }: Props) {
         borderRadius: 14,
       }}>
         <div style={{ fontSize: 36, marginBottom: 16 }}>🔒</div>
-        <h3 style={{ fontFamily: 'Syne', fontSize: 18, fontWeight: 700, marginBottom: 10 }}>
+        <h3 style={{ fontFamily: 'var(--type-body)', fontSize: 18, fontWeight: 700, marginBottom: 10 }}>
           Sign in to access this
         </h3>
-        <p style={{ color: 'var(--muted)', fontSize: 14, maxWidth: 320, margin: '0 auto 24px' }}>
+        <p style={{ color: 'var(--ink-muted)', fontSize: 14, maxWidth: 320, margin: '0 auto 24px' }}>
           {message || 'Create a free account to unlock this feature and track your productivity.'}
         </p>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/auth/signup" style={{
             padding: '10px 22px',
-            background: 'linear-gradient(135deg, var(--accent), #9b8af7)',
+            background: 'linear-gradient(135deg, var(--brand-color), #9b8af7)',
             borderRadius: 8, color: '#fff', textDecoration: 'none',
-            fontFamily: 'Syne', fontWeight: 700, fontSize: 14,
+            fontFamily: 'var(--type-body)', fontWeight: 700, fontSize: 14,
           }}>
             Sign up free →
           </Link>
           <Link href="/auth/signin" style={{
             padding: '10px 22px',
-            background: 'var(--surface)', border: '1px solid var(--border)',
-            borderRadius: 8, color: 'var(--muted)', textDecoration: 'none',
-            fontFamily: 'Syne', fontWeight: 600, fontSize: 14,
+            background: 'var(--surface)', border: '1px solid var(--line)',
+            borderRadius: 8, color: 'var(--ink-muted)', textDecoration: 'none',
+            fontFamily: 'var(--type-body)', fontWeight: 600, fontSize: 14,
           }}>
             Sign in
           </Link>

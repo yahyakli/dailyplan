@@ -283,7 +283,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
   const showUpsell = !session && guestCount >= 3
 
   return (
-    <div className="flex flex-col gap-6 fade-up">
+    <div className="capture-form flex flex-col gap-6">
       {/* Badge unlock toast */}
       {newBadges.length > 0 && (
         <BadgeUnlockToast
@@ -307,10 +307,11 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
 
       {/* Braindump Textarea */}
       <div className="space-y-3">
-        <Label className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+        <Label htmlFor="brain-dump" className="text-sm font-bold text-foreground">
           {t('braindump.label')}
         </Label>
         <textarea
+          id="brain-dump"
           ref={textareaRef}
           value={tasks}
           onChange={e => setTasks(e.target.value)}
@@ -323,10 +324,11 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
       {/* Date & Time Pickers */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="space-y-2">
-          <Label className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <Label htmlFor="plan-date" className="text-sm font-semibold text-foreground">
             {t('history.today')}
           </Label>
           <Input
+            id="plan-date"
             type="date"
             value={date}
             min={localTodayStr}
@@ -335,10 +337,11 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           />
         </div>
         <div className="space-y-2">
-          <Label className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <Label htmlFor="plan-start" className="text-sm font-semibold text-foreground">
             {t('braindump.startTime')}
           </Label>
           <Input
+            id="plan-start"
             type="time"
             value={startTime}
             onChange={e => setStartTime(e.target.value)}
@@ -346,10 +349,11 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           />
         </div>
         <div className="space-y-2">
-          <Label className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <Label htmlFor="plan-end" className="text-sm font-semibold text-foreground">
             {t('braindump.endTime')}
           </Label>
           <Input
+            id="plan-end"
             type="time"
             value={endTime}
             onChange={e => setEndTime(e.target.value)}
@@ -383,7 +387,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
 
       {/* Context Tags */}
       <div className="space-y-3">
-        <Label className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+        <Label className="text-sm font-semibold text-foreground">
           {t('braindump.context')}
         </Label>
         <div className="flex flex-wrap gap-2">

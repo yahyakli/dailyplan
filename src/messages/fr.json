@@ -245,5 +245,15 @@
     "clear": "Effacer la fiche",
     "confirmClear": "Effacer toutes les réponses locales ?",
     "cleared": "Fiche effacée."
+  },
+  "design": {
+    "homeTitle": "Organisez votre journée.",
+    "homeSubtitle": "Notez vos tâches, ajoutez vos engagements et construisez un planning réaliste.",
+    "guideTitle": "Une journée en aperçu",
+    "guideIntro": "Un exemple de tâches organisées autour d’un rendez-vous fixe.",
+    "guideFocus": "Travail concentré",
+    "guideMeeting": "Rendez-vous fixe",
+    "guideAdmin": "Tâches administratives",
+    "guideNote": "Utilisez [high] ou [critical] pour les tâches importantes. Replanifiez la suite si votre journée change."
   }
 }
