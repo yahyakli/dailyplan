@@ -13,6 +13,10 @@ export default auth((req) => {
   const {nextUrl} = req;
   const isLoggedIn = !!req.auth;
 
+  if (locales.some((locale) => nextUrl.pathname === `/${locale}/manifest.webmanifest`)) {
+    return NextResponse.rewrite(new URL('/manifest.webmanifest', nextUrl));
+  }
+
   // 1. Handle i18n first to get the locale-prefixed path
   const response = i18nMiddleware(req);
   if (response.status !== 200) return response;
@@ -43,5 +47,5 @@ export default auth((req) => {
 
 export const config = {
   // Match only internationalized pathnames
-  matcher: ['/', '/(en|fr|ar)/:path*', '/((?!api|_next/static|_next/image|favicon.ico|.*\\.svg).*)']
+  matcher: ['/', '/(en|fr|ar)/:path*', '/((?!api|_next/static|_next/image|favicon.ico|manifest\\.webmanifest|.*\\.svg).*)']
 };
