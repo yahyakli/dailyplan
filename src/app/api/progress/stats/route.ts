@@ -111,8 +111,8 @@ export async function GET(_req: NextRequest) {
       data.rate = data.total ? Math.round((data.completed / data.total) * 100) : 0
     }
 
-    // Calculate weekly progress (last 7 days)
-    const weeklyProgress: Array<{
+    // Calculate dated activity for the last 28 days.
+    const dailyProgress: Array<{
       date: string
       completed: number
       total: number
@@ -120,7 +120,7 @@ export async function GET(_req: NextRequest) {
     }> = []
 
     const today = new Date()
-    for (let i = 6; i >= 0; i--) {
+    for (let i = 27; i >= 0; i--) {
       const date = new Date(today)
       date.setDate(date.getDate() - i)
       const dateStr = date.toISOString().split('T')[0]
@@ -140,7 +140,7 @@ export async function GET(_req: NextRequest) {
           p.status === 'completed'
       ).length
 
-      weeklyProgress.push({
+      dailyProgress.push({
         date: dateStr,
         completed: dayCompleted,
         total: dayTotal,
@@ -157,7 +157,8 @@ export async function GET(_req: NextRequest) {
       completionRate,
       averageBlocksPerPlan,
       categoryBreakdown,
-      weeklyProgress,
+      weeklyProgress: dailyProgress.slice(-7),
+      dailyProgress,
       streak: {
         current: user.streakCurrent || 0,
         longest: user.streakLongest || 0,

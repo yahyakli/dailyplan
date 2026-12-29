@@ -27,10 +27,10 @@
     "scheduling": "Planification de votre journée..."
   },
   "braindump": {
-    "editBlock": "Modifier la t\u00e2che",
+    "editBlock": "Modifier la tâche",
     "taskTitle": "Titre",
     "saveBlock": "Enregistrer",
-    "editError": "Saisissez un titre et un horaire valide sans chevaucher les t\u00e2ches voisines.",
+    "editError": "Saisissez un titre et un horaire valide sans chevaucher les tâches voisines.",
     "localHelp": "Saisissez une tâche par ligne. Ajoutez une durée comme (45m). Par défaut, chaque tâche dure 30 minutes.",
     "label": "Vider le cerveau — tout ce que vous avez à faire aujourd'hui",
     "placeholder": "Réunion avec Jake à 14h\nTerminer le rapport trimestriel\nRépondre aux e-mails en attente\nSéance de sport\nFaire les courses\nRelire les pull requests...",
@@ -43,7 +43,6 @@
     "upsell": "Vous avez créé {count} plans ! Inscrivez-vous pour sauvegarder l'historique, suivre vos séries et rejoindre le classement.",
     "signupFree": "S'inscrire gratuitement →",
     "successToast": "Planning généré ! 🎉",
-
     "errorNoTasks": "Veuillez d'abord saisir des tâches.",
     "errorInvalidKey": "La génération par IA est actuellement indisponible. Veuillez réessayer plus tard ou contacter l'administrateur.",
     "errorRateLimit": "Trop de requêtes. Veuillez réessayer dans un moment.",
@@ -162,9 +161,7 @@
     "deleteConfirmation": "Tapez DELETE pour confirmer la suppression de votre compte. Cette action est irréversible.",
     "deletePlaceholder": "Tapez DELETE",
     "deleting": "Suppression..."
-
   },
-
   "block": {
     "markAsDone": "Marquer comme fait",
     "lockNotice": "Terminez d'abord les tâches précédentes",
@@ -180,5 +177,25 @@
     "nextUp": "SUIVANT",
     "start": "DÉMARRER",
     "dragNote": "Faites glisser ou appuyez sur un préréglage"
+  },
+  "replan": {
+    "title": "Replanifier la suite",
+    "help": "Choisissez l’heure de reprise et les engagements à conserver. Les tâches terminées ou en cours restent inchangées.",
+    "from": "Reprendre à",
+    "fixed": "Conserver ces horaires",
+    "preview": "Aperçu des changements",
+    "changed": "modifié",
+    "noRoom": "Ces tâches ne tiennent pas. Choisissez une heure plus tôt ou ajustez le planning.",
+    "error": "Impossible de replanifier. Vérifiez l’heure.",
+    "apply": "Appliquer",
+    "cancel": "Annuler"
+  },
+  "migration": {
+    "title": "Importer les plans invités",
+    "help": "Copiez un plan local vers votre compte. Les plans existants seront conservés.",
+    "import": "Importer",
+    "success": "Plan importé",
+    "conflict": "Un plan existe déjà à cette date ou heure.",
+    "error": "Impossible d’importer ce plan."
   }
 }

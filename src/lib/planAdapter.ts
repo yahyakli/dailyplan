@@ -18,7 +18,10 @@ export function normalizePlan(value: unknown): Plan {
     startTime: String(data.startTime ?? '08:00'),
     endTime: String(data.endTime ?? '17:00'),
     contextTags: Array.isArray(data.contextTags) ? data.contextTags as string[] : [],
-    blocks: blocks as Block[],
+    blocks: (blocks as Block[]).map(block => ({
+      ...block,
+      status: block.status === 'todo' ? 'pending' : block.status === 'done' ? 'completed' : block.status,
+    })),
     overflow: Array.isArray(data.overflow) ? data.overflow as string[] : [],
     insight: typeof (data.insight ?? data.aiTip) === 'string' ? String(data.insight ?? data.aiTip) : undefined,
     status: ['draft', 'active', 'completed', 'missed'].includes(String(data.status)) ? data.status as Plan['status'] : 'draft',

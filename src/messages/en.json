@@ -43,7 +43,6 @@
     "upsell": "You've made {count} plans! Sign up to save your history, track streaks, and join the leaderboard.",
     "signupFree": "Sign up free →",
     "successToast": "Schedule generated! 🎉",
-
     "errorNoTasks": "Please enter some tasks first.",
     "errorInvalidKey": "AI generation is currently unavailable. Please try again later or contact the administrator.",
     "errorRateLimit": "Too many requests. Please try again in a moment.",
@@ -162,9 +161,7 @@
     "deleteConfirmation": "Type DELETE to confirm your account deletion. This action is permanent and cannot be undone.",
     "deletePlaceholder": "Type DELETE",
     "deleting": "Deleting..."
-
   },
-
   "block": {
     "markAsDone": "Mark as Done",
     "lockNotice": "Complete previous tasks first",
@@ -180,5 +177,25 @@
     "nextUp": "NEXT UP",
     "start": "START",
     "dragNote": "Drag or tap a preset"
+  },
+  "replan": {
+    "title": "Replan remaining",
+    "help": "Choose when to resume and mark commitments that must stay at their current times. Completed and in-progress tasks stay unchanged.",
+    "from": "Resume from",
+    "fixed": "Keep these times fixed",
+    "preview": "Preview changes",
+    "changed": "changed",
+    "noRoom": "These tasks do not fit. Choose an earlier start or adjust the plan.",
+    "error": "Could not replan. Check the time and try again.",
+    "apply": "Apply changes",
+    "cancel": "Cancel"
+  },
+  "migration": {
+    "title": "Import guest plans",
+    "help": "Copy a local plan to your account. Existing account plans will be kept.",
+    "import": "Import",
+    "success": "Plan imported",
+    "conflict": "This date or time already has an account plan. Nothing was imported.",
+    "error": "Could not import this plan."
   }
 }

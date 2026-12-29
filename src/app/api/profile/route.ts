@@ -58,7 +58,7 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
     }
 
-    const { name } = await req.json()
+    const { name, image } = await req.json()
     if (!name || typeof name !== 'string' || name.trim().length === 0) {
       return NextResponse.json({ error: 'Invalid name provided' }, { status: 400 })
     }
@@ -66,7 +66,7 @@ export async function PUT(req: Request) {
     await connectDB()
     const user = await User.findOneAndUpdate(
       { email: session.user.email },
-      { $set: { name: name.trim() } },
+      { $set: { name: name.trim(), ...(typeof image === 'string' ? { image: image.trim() } : {}) } },
       { new: true }
     )
 

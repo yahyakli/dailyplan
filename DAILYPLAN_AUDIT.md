@@ -1,50 +1,59 @@
 # DailyPlan revival audit
 
-## What you built
+## Product verdict
 
-DailyPlan turns a brain dump into a time-blocked day, then tracks execution. The roadmap describes a remake with localization, accounts, conflict handling, history, analytics, badges and rankings. Most screens exist in source. The last unchecked roadmap item is guest migration, with tests and accessibility validation also outstanding. The checked boxes do not establish that the flows work together.
+DailyPlan turns a brain dump into a time-blocked day and lets people work through the blocks. The strongest opportunity is helping people recover when a real day stops matching the schedule. Start with students and independent workers who regularly overcommit. This audience is a hypothesis to validate.
 
-## Verdict
+The current product has a working guest planning loop, editable blocks, progress tracking and history. The account path adds an AI provider, database persistence and rewards. The feature set is broad enough for a focused pilot. Prioritize reliability and recovery before expanding the catalogue.
 
-Keep the planning concept and the multilingual work. Prioritize a reliable daily workflow: capture tasks, agree on a feasible plan, do the next task, and replan when life changes. The strongest opportunity is handling an interrupted day. A generated timetable alone has limited lasting value.
+## Page and section review
 
-## Findings
-
-| Priority | Evidence | Impact and recommendation |
+| Area | Current role | Recommendation |
 | --- | --- | --- |
-| P0 | `src/lib/types.ts` defines `planDate` and `tasks`; `ScheduleView.tsx` and `HistoryCard.tsx` read `date`, `blocks` and `overflow`. `/api/plan` returns `tasks` and `planDate`. | The main schedule can fail on undefined arrays. Establish one API response schema and normalize both guest and account responses at the boundary. Test both paths. |
-| P0 | `models/Plan.ts` stores `planDate` and `tasks`; `api/plan/progress/route.ts` queries `date` and reads `plan.blocks`. `api/history` returns database documents directly. | Progress and history can fail even after a successful generation. Use plan IDs and a shared serializer. Migrate existing documents deliberately. |
-| P0 | TypeScript reports missing scoring exports, missing `XPLog` import in `api/plan`, and incompatible component imports. | The current checkout does not type-check. Restore a clean install and resolve contract errors before feature development. Some missing modules and stale `.next` validators may reflect local generated files or dependency state. |
-| P1 | `lib/storage.ts` creates a new timestamped entry on every save and increments the guest count. Home uses UTC for today while BrainDump computes a local date. | Updates can duplicate plans and inflate the upsell count. Use stable IDs, upsert on edits and one local-date helper. |
-| P1 | History always calls the authenticated endpoint, while showing a guest notice. Progress leaves loading true for unauthenticated users. | Guest history and progress do not deliver the advertised experience. Read the local repository for guests and provide explicit empty states. |
-| P1 | `/api/plan` deletes an existing plan before creating the replacement; scheduling shifts later blocks by ten minutes and only checks the end boundary. | Replacements can lose the old plan on failure, and fixed-time tasks can move. Validate all boundaries and durations, preserve fixed commitments, and commit replacements atomically where supported. |
-| P1 | `ScheduleView.tsx` locks each block until the preceding one is completed or skipped. | Real days change. Allow starting any task, skipping, moving and rescheduling unfinished work. Show the next suggestion without enforcing an order. |
-| P2 | `progress/page.tsx` repeats weekly data to fill a 28-day heatmap and contains hard-coded English. | The chart can misrepresent history. Use actual dated observations and translation messages. Simplify analytics to useful planning feedback. |
-| P2 | Settings sends an avatar URL but profile PUT saves only the name. Settings initializes fields before session data necessarily arrives. | Preferences may appear saved without persisting. Align the form and API and hydrate fields when the session loads. |
-| P2 | README describes user-provided Mistral keys; the plan route uses server-side Groq. Roadmap and README differ. | Update onboarding and operating cost expectations to reflect the chosen provider. Make generation optional when configuration is absent. |
+| Home / brain dump | Captures tasks, date, time window and context | Make the next action prominent. Explain the one-task-per-line format and optional duration suffix. Preserve drafts across visits. |
+| Schedule / plan | Displays blocks, completion and overflow | Keep editing. Add pause, skip and replan remaining work while preserving completed blocks and fixed commitments. Explain why work did not fit. |
+| History | Retrieves previous plans | Add reuse as a draft and make the selected date explicit. Verify account and guest history independently. |
+| Progress | Shows completion, categories and trends | Use actual dated observations. The current heatmap repeats weekly data to fill 28 cells. Replace it with a real date series and actionable estimate feedback. |
+| Badges / leaderboard | Rewards and compares activity | Keep secondary for the pilot. Test whether these features motivate the target audience before investing further. |
+| Profile / settings | Account details, theme and language | Retain preferences and optional sync. Settings initializes name and avatar from the first session render, so verify hydration after session loading. |
+| Authentication | Optional account access | Explain cross-device sync and make guest migration explicit before promising it. |
+| Language and theme | English, French, Arabic and RTL support | Verify translated labels and layouts in each locale. Progress includes hard-coded English labels. |
 
-## Page decisions
+## Implementation findings
 
-- Home and plan — make these one Today experience with a prominent next action, editable blocks and a clear unscheduled list. The separate plan route falls back to the latest local plan even when a requested date is missing.
-- History — retain for finding and reusing plans. Select by stable ID and support guest records.
-- Progress — replace decorative charts with estimates versus actual time and recurring reasons for rescheduling, once real data exists.
-- Profile and badges — consolidate account details into settings. Defer badges until the core workflow proves useful.
-- Leaderboard — remove from primary navigation for the first release. Comparing private task completion across people provides little help with planning.
-- Settings and auth — retain language, theme and optional sync. Make account creation worthwhile through backup and cross-device continuity. Finish guest migration before promising it.
+1. **High — Different planning behavior.** The guest path in BrainDump calls localPlanner, which treats each line as a task, defaults to 30 minutes and inserts 10-minute gaps. Context tags are stored without affecting ordering. Signed-in generation calls the Groq-backed API. Decide which behavior is guaranteed for everyone and use a shared scheduling policy.
+2. **High — Recovery is incomplete.** LocalBlockEditor validates edits within neighboring blocks. It does not provide a full replan operation for delays or newly added commitments. Add an explicit preview and confirmation of changed remaining blocks.
+3. **High — Replacement can lose the prior plan on failure.** The account plan route deletes the existing plan before creating its replacement and time slots. Design a reliable replacement workflow and test failure recovery before making it central to daily use.
+4. **Medium — Local persistence is date-based.** storage.ts keeps one current entry per date. The same storage helper is used after account generation. Define ownership and synchronization behavior for sign-in, edits and sign-out, and test cross-device restoration.
+5. **Medium — Data contracts are only partly normalized.** planAdapter accepts tasks or blocks and planDate or date, but casts block contents without validating each field. Add representative fixtures for old records, missing fields and account responses.
+6. **Medium — Documentation has drifted.** README describes user-provided Mistral keys, while the current account route uses server-side Groq. Update setup and product descriptions to match the actual paths. The old roadmap checks do not prove end-to-end behavior.
+7. **Medium — Test coverage is narrow.** Five automated tests cover local planning and normalization. Expand to date boundaries, overflow, edits, replacement failures and account synchronization.
 
-## Proposed product
+## Proposed first release
 
-Target students and independent workers who regularly overcommit. Offer a free, deterministic planner that accepts tasks, durations, deadlines and fixed commitments. Use AI optionally to turn messy text into editable tasks. Show why a task was deferred and let the user change the result.
+1. **Reliable Today.** Capture tasks with duration and priority, choose available time and fixed commitments, preview a feasible schedule, and show deferred tasks with reasons.
+2. **Recover the day.** Let users skip, pause or move work. Replan unfinished tasks from the current time, preserving fixed and completed blocks. Preview changes before applying them.
+3. **Continuity.** Restore the current plan across sessions and devices. Offer an explicit guest-to-account import with a clear choice if the date already has a plan.
+4. **Validate usefulness.** Observe five target users planning a real day. Measure time to a usable plan, changes made to suggestions, successful replans and return usage with consent. Ask what they would otherwise use.
 
-Example — A student has three hours, a fixed class and five tasks. DailyPlan identifies the available windows, schedules the most important work, and leaves two tasks unscheduled. When class runs late, the user taps Replan remaining and approves the revised schedule. Completed work stays intact.
+## Example
 
-## Delivery order
+A student has a fixed class and three hours for five tasks. DailyPlan shows what fits and why two tasks are deferred. Class runs late. The student selects Replan remaining, reviews the changed blocks and keeps completed work intact.
 
-1. **Restore** — install from the lockfile, regenerate Next types, fix TypeScript and lint, and run a production build. Define a single plan contract and add tests for response normalization and persistence.
-2. **Make Today reliable** — stable IDs, local dates, editable tasks, explicit fixed blocks, deterministic scheduling and honest overflow. Test guest creation, reload, edit and account sync.
-3. **Add recovery** — pause, skip, move and replan remaining tasks. Preserve completed blocks and fixed commitments. Add tests for short windows, overlapping events and late starts.
-4. **Validate usefulness** — observe five target users planning a real day. Track time to first usable plan, accepted suggestions, successful replans and return usage with consent. Interview users about what they changed. Expand only when the workflow helps them.
+## Verification and limits
 
-## Scope and verification
+The production build, lint with errors only, and five unit tests passed in the preceding work. A browser session verified guest creation, editing, completion, reload persistence and history. Account synchronization, live AI generation, mobile and RTL visual checks remain unverified. Lint warnings remain. This review covers product behavior and general code maintainability. The proposed features and audience still need user validation.
 
-This is a source-based product and implementation review. TypeScript was run and failed. Browser interaction, external provider calls and database-backed end-to-end behavior were not verified. No application code was changed. The proposed audience and features are hypotheses to validate.
+## Implementation update
+
+- Added a preview-and-apply recovery flow for guest and account plans. Fixed commitments, completed work, skipped work and in-progress tasks retain their times. Account replanning also considers other reserved slots.
+- Added explicit guest-plan import in Settings. Date and time conflicts leave existing account plans unchanged.
+- Replaced the repeated activity heatmap with 28 dated observations. Settings now loads session details and saves the avatar field.
+- Removed sequential task locking. Tasks remain identified by their original indices when displayed chronologically.
+- Updated the README to describe local guest planning and the current account provider.
+
+## Verification after implementation
+
+Eight automated tests, lint with errors only, TypeScript and the production build passed. Chrome verified guest plan generation, fixed commitment selection, preview, apply and persistence after reload. Account import, account replanning and live AI generation still need testing with a configured database and provider. The local production server logged an authentication host configuration error during browser testing, so that session cannot establish account behavior.
+
+Remaining product work includes priority-aware scheduling shared across both paths, editable fixed commitments at capture time, richer estimate feedback, and a pilot with real users. Recovery currently requires all movable tasks to fit before applying. It keeps unplaced tasks visible for adjustment.

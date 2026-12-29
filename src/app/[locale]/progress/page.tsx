@@ -19,6 +19,7 @@ interface ProgressStats {
   averageBlocksPerPlan: number
   categoryBreakdown: Record<string, { total: number; completed: number; rate: number }>
   weeklyProgress: Array<{ date: string; completed: number; total: number; rate: number }>
+  dailyProgress: Array<{ date: string; completed: number; total: number; rate: number }>
   streak: { current: number; longest: number }
 }
 
@@ -94,8 +95,8 @@ export default function ProgressPage() {
       <div className="bg-muted/30 p-6 rounded-xl border">
         <h2 className="text-lg font-bold mb-4">Activity Heatmap (Last 28 Days)</h2>
         <div className="grid grid-cols-7 gap-1">
-            {stats.weeklyProgress.concat(stats.weeklyProgress).concat(stats.weeklyProgress).concat(stats.weeklyProgress).slice(0, 28).map((day, i) => (
-                <div key={i} className={cn("h-8 rounded-sm", 
+            {(stats.dailyProgress ?? []).map((day) => (
+                <div key={day.date} className={cn("h-8 rounded-sm", 
                     day.rate === 0 ? 'bg-muted' :
                     day.rate < 50 ? 'bg-indigo-300' :
                     day.rate < 90 ? 'bg-indigo-500' : 'bg-indigo-700'

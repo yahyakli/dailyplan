@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document, model, models } from 'mongoose'
 
 export interface ITask {
+  fixed?: boolean
   _id?: mongoose.Types.ObjectId
   title: string
   description?: string
@@ -23,6 +24,7 @@ export interface IPlan extends Document {
   startTime: string
   endTime: string
   contextTags: string[]
+  overflow?: string[]
   tasks: ITask[]
   status: 'draft' | 'active' | 'completed' | 'missed'
   aiModel?: string
@@ -35,6 +37,7 @@ export interface IPlan extends Document {
 }
 
 const TaskSchema = new Schema<ITask>({
+  fixed: { type: Boolean, default: false },
   title: { type: String, required: true },
   description: { type: String },
   startTime: { type: String, required: true },
@@ -56,6 +59,7 @@ const PlanSchema = new Schema<IPlan>({
   startTime: { type: String, required: true }, // HH:MM
   endTime: { type: String, required: true }, // HH:MM
   contextTags: [{ type: String }],
+  overflow: [{ type: String }],
   tasks: [TaskSchema],
   status: { type: String, enum: ['draft', 'active', 'completed', 'missed'], default: 'draft' },
   aiModel: { type: String },

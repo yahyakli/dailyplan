@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { toast } from 'sonner'
 import { ThemeToggle } from '@/components/ThemeToggle'
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card } from '@/components/ui/card'
+import GuestPlanImport from '@/components/GuestPlanImport'
 
 export default function SettingsPage() {
   const t = useTranslations()
@@ -17,6 +18,19 @@ export default function SettingsPage() {
   const [name, setName] = useState(session?.user?.name || '')
   const [avatarUrl, setAvatarUrl] = useState(session?.user?.image || '')
   const [saving, setSaving] = useState(false)
+  const sessionName = session?.user?.name
+  const sessionImage = session?.user?.image
+  useEffect(() => {
+    if (!session) return
+    let cancelled = false
+    queueMicrotask(() => {
+      if (!cancelled) {
+        setName(sessionName || '')
+        setAvatarUrl(sessionImage || '')
+      }
+    })
+    return () => { cancelled = true }
+  }, [session, sessionName, sessionImage])
 
   const handleSave = async () => {
     setSaving(true)
@@ -39,6 +53,7 @@ export default function SettingsPage() {
   return (
     <div className="max-w-2xl mx-auto p-6 fade-up space-y-8">
       <h1 className="text-3xl font-bold font-heading">{t('settings.title')}</h1>
+      {session && <GuestPlanImport />}
 
       <Card className="p-6 space-y-6">
         <h2 className="text-lg font-bold font-heading">{t('settings.accountSection')}</h2>

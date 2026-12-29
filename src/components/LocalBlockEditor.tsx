@@ -20,8 +20,6 @@ export default function LocalBlockEditor({ plan, index, onSave }: {
   function save() {
     const valid = title.trim() && isValidTimeRange(start, end)
       && start >= plan.startTime && end <= plan.endTime
-      && (index === 0 || plan.blocks[index - 1].endTime <= start)
-      && (index === plan.blocks.length - 1 || end <= plan.blocks[index + 1].startTime)
       && !plan.blocks.some((other, i) => i !== index &&
         doTimeRangesOverlap(start, end, other.startTime, other.endTime))
     if (!valid) { setError(true); return }

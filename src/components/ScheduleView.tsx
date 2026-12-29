@@ -11,6 +11,7 @@ import BadgeUnlockToast from './BadgeUnlockToast'
 import type { Badge } from '@/lib/types'
 import { useSession } from 'next-auth/react'
 import LocalBlockEditor from './LocalBlockEditor'
+import ReplanPanel from './ReplanPanel'
 
 interface Props {
   plan: Plan
@@ -519,6 +520,15 @@ export default function ScheduleView({ plan, onReset }: Props) {
         ))}
       </div>
 
+      {currentPlan.status !== 'completed' && currentPlan.blocks.length > 0 && (
+        <ReplanPanel key={currentPlan.blocks.map(b => String(b.fixed ?? false)).join(',')}
+          plan={currentPlan} progress={blockProgress} onApply={(blocks) => {
+            const updated = { ...currentPlan, blocks }
+            setCurrentPlan(updated)
+            savePlanLocally(updated)
+          }} />
+      )}
+
       {/* Blocks */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
         {isLoadingProgress && (
@@ -533,13 +543,9 @@ export default function ScheduleView({ plan, onReset }: Props) {
             {t('schedule.loadingProgress')}
           </div>
         )}
-        {currentPlan.blocks.map((block, i) => {
-          const next = currentPlan.blocks[i + 1]
+        {[...currentPlan.blocks.entries()].sort((a, b) => a[1].startTime.localeCompare(b[1].startTime)).map(([i, block], position, entries) => {
+          const next = entries[position + 1]?.[1]
           const gapMin = next ? calcGapMinutes(block.endTime, next.startTime) : 0
-          const prevBlockProgress = i > 0 ? blockProgress[i - 1] : null
-          const isLocked = i > 0 && 
-            prevBlockProgress?.status !== 'completed' && 
-            prevBlockProgress?.status !== 'skipped'
 
           return (
             <div key={`${block.id || block.startTime}-${i}`}>
@@ -548,7 +554,7 @@ export default function ScheduleView({ plan, onReset }: Props) {
                 index={i}
                 isActive={currentPlan.status === 'active' || currentPlan.status === 'completed'}
                 isGuest={!session || currentPlan.isGuestPlan}
-                isLocked={isLocked}
+                isLocked={false}
                 progress={blockProgress[i]}
                 onProgressUpdate={(updates) => handleProgressUpdate(i, updates)}
                 onComplete={() =>

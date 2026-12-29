@@ -4,6 +4,7 @@ export type BlockCategory = 'deep-work' | 'communication' | 'admin' | 'personal'
 export type Priority = 'high' | 'medium' | 'low'
 
 export interface Block {
+  fixed?: boolean
   id?: string
   startTime: string   // HH:MM
   endTime: string     // HH:MM
