@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
         userId,
         guestSessionId: userId ? undefined : guestSessionId,
         ip,
-        model: 'llama-3.1-70b-versatile',
+        model: aiResponse.model || 'unknown',
         tokens: aiResponse.usage?.totalTokens || 0
       })
     }

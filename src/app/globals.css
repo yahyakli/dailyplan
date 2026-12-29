@@ -375,3 +375,38 @@ html[dir="rtl"] .planner-title { letter-spacing: 0; line-height: 1.4; }
     transition-duration: .01ms !important;
   }
 }
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.brand-mark { width: 34px; height: 34px; flex: none; }
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-daily {
+  font-family: "Manrope Variable", sans-serif;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -.075em;
+}
+.brand-plan {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: clamp(1.4rem, 3.2vw, 1.75rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -.07em;
+  color: var(--brand-color);
+}
+@media (max-width: 400px) {
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-link { gap: 6px; }
+}

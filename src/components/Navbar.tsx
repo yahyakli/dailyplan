@@ -2,8 +2,9 @@
 import { signOut, useSession } from 'next-auth/react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Calendar, CalendarDays, History, Trophy, Medal, User, Settings, TrendingUp } from 'lucide-react'
+import { Menu, X, Calendar, History, Trophy, Medal, User, Settings, TrendingUp } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
+import BrandMark from './BrandMark'
 import { useLocale, useTranslations } from 'next-intl'
 
 export default function Navbar() {
@@ -85,12 +86,9 @@ export default function Navbar() {
         direction: isRtl ? 'rtl' : 'ltr',
       }}>
         {/* Logo */}
-        <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-          <span style={{ fontSize: 'clamp(16px, 4vw, 20px)', fontFamily: 'var(--type-body)', fontWeight: 800, letterSpacing: '-0.03em' }}>
-            <CalendarDays size={20} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-3px', marginInlineEnd: 6, color: 'var(--brand-color)' }} />
-            <span className="gradient-text">daily</span>
-            <span style={{ color: 'var(--ink)' }}>plan</span>
-          </span>
+        <Link href="/" className="brand-link" aria-label="DailyPlan" dir="ltr">
+          <BrandMark />
+          <span className="brand-wordmark" aria-hidden="true"><span className="brand-daily">daily</span><span className="brand-plan">plan</span></span>
         </Link>
 
         {/* Desktop Nav links */}

@@ -8,7 +8,7 @@ export class GroqProvider implements AIProvider {
   async generateResponse(prompt: AIPrompt, apiKey: string): Promise<AIResponse> {
     const groq = new Groq({ apiKey })
     const maxRetries = 3
-    const models = ['llama-3.1-70b-versatile', 'mixtral-8x7b-32768']
+    const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']
     let lastError: Error | null = null
 
     for (let modelIndex = 0; modelIndex < models.length; modelIndex++) {
@@ -33,6 +33,7 @@ export class GroqProvider implements AIProvider {
 
           return {
             content: content,
+            model,
             usage: chatCompletion.usage ? {
               promptTokens: chatCompletion.usage.prompt_tokens,
               completionTokens: chatCompletion.usage.completion_tokens,
@@ -42,6 +43,7 @@ export class GroqProvider implements AIProvider {
 
         } catch (err: unknown) {
           lastError = err instanceof Error ? err : new Error(String(err))
+          if (typeof err === 'object' && err !== null && 'status' in err && err.status === 400) break
           
           // If rate limited, retry with backoff or switch model
           if (typeof err === 'object' && err !== null && 'status' in err && err.status === 429) {

@@ -5,6 +5,7 @@ export interface AIPrompt {
 
 export interface AIResponse {
   content: string
+  model?: string
   usage?: {
     promptTokens: number
     completionTokens: number
