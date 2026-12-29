@@ -179,6 +179,11 @@ export default function ScheduleView({ plan, onReset }: Props) {
     
     updatedBlocks[blockIndex] = {
       ...currentBlock,
+      ...(updates.status === 'in_progress' && !currentBlock.startedAt ? { startedAt: new Date().toISOString() } : {}),
+      ...(updates.status === 'completed' && currentBlock.startedAt ? {
+        actualDuration: Math.max(0.1, Math.round((Date.now() - new Date(currentBlock.startedAt).getTime()) / 6000) / 10),
+      } : {}),
+      ...(updates.status === 'pending' ? { startedAt: undefined, actualDuration: undefined } : {}),
       completed: updates.status === 'completed' ? true : updates.status === 'pending' ? false : currentBlock.completed,
       notes: updates.notes !== undefined ? updates.notes : currentBlock.notes,
       status: updates.status || currentBlock.status,
@@ -557,9 +562,6 @@ export default function ScheduleView({ plan, onReset }: Props) {
                 isLocked={false}
                 progress={blockProgress[i]}
                 onProgressUpdate={(updates) => handleProgressUpdate(i, updates)}
-                onComplete={() =>
-                  handleProgressUpdate(i, { status: 'completed', completionPercentage: 100 })
-                }
                 onUndo={() => handleUndo(i)}
               />
               {currentPlan.isGuestPlan && (

@@ -60,4 +60,8 @@ Eight automated tests, lint with errors only, TypeScript and the production buil
 
 Guest and account planning now share priority ordering, duration parsing, fixed commitments and overflow handling. The account provider can enrich matching task descriptions and categories. Chrome verified the guest capture form and generated ordering. Ten automated tests, lint, TypeScript and the production build passed. Live account generation remains unverified.
 
-Remaining product work includes richer estimate feedback and a pilot with real users. Recovery currently requires all movable tasks to fit before applying. It keeps unplaced tasks visible for adjustment.
+## Timing insights update
+
+Progress now compares planned and elapsed task durations by category. Suggestions appear after three completed, timed tasks in a category. Elapsed time includes breaks. Guests use local history and accounts use recorded progress. Chrome verified a guest timing observation.
+
+The proposed five-person pilot is documented in [PILOT_PLAN.md](PILOT_PLAN.md). It still needs real participants. Recovery currently requires all movable tasks to fit before applying. It keeps unplaced tasks visible for adjustment.

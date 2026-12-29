@@ -24,7 +24,8 @@
     "headline": "What's on your plate",
     "headlineAccent": "today?",
     "subtitle": "Brain-dump everything. dailyplan turns it into a realistic time-blocked day.",
-    "scheduling": "Scheduling your day..."
+    "scheduling": "Scheduling your day...",
+    "pilotLink": "Pilot worksheet"
   },
   "braindump": {
     "editBlock": "Edit task",
@@ -206,5 +207,43 @@
     "add": "Add commitment",
     "remove": "Remove",
     "fixedError": "Check the time window and commitment titles. Commitments must fit without overlapping."
+  },
+  "durationInsights": {
+    "title": "Time estimates",
+    "help": "Elapsed time runs from Start to completion, including breaks. Only tasks started and completed are counted.",
+    "empty": "Start and complete tasks to build timing insights.",
+    "samples": "Recorded tasks: {count}",
+    "averages": "Average planned: {planned} min · elapsed: {actual} min",
+    "more": "Complete at least three tasks in this category for a suggested estimate.",
+    "suggestion": "For similar tasks, consider allowing {minutes} minutes."
+  },
+  "pilot": {
+    "title": "Pilot worksheet",
+    "help": "Use anonymous participant numbers. Entries stay in this browser until you export or clear them. Ask for consent before saving.",
+    "participant": "Participant number",
+    "createdPlan": "Created a plan",
+    "replanned": "Used replan",
+    "completedTask": "Completed a task",
+    "usefulness": "Usefulness rating (1 low, 5 high)",
+    "choose": "Choose a rating",
+    "days": "Days used in the past week",
+    "followupPending": "Follow-up pending",
+    "timing": "Were timing suggestions helpful?",
+    "unanswered": "Unanswered",
+    "yes": "Yes",
+    "no": "No",
+    "consent": "The participant agreed to record these responses.",
+    "save": "Save participant",
+    "invalid": "Choose a rating and confirm consent.",
+    "saved": "Participant saved locally.",
+    "storageError": "Browser storage is unavailable.",
+    "summary": "Pilot summary",
+    "recorded": "Recorded participants: {count}",
+    "average": "Average usefulness",
+    "repeat": "Used on at least two days",
+    "export": "Export CSV",
+    "clear": "Clear worksheet",
+    "confirmClear": "Clear all local pilot responses?",
+    "cleared": "Worksheet cleared."
   }
 }

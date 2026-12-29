@@ -19,6 +19,8 @@ const block = z.object({
   fixed: z.boolean().optional(),
   notes: z.string().max(3000).optional(),
   progressPercentage: z.number().min(0).max(100).optional(),
+  startedAt: z.iso.datetime().optional(),
+  actualDuration: z.number().positive().optional(),
 })
 const input = z.object({
   title: z.string().min(1).max(80), braindump: z.string().max(20000),
@@ -65,7 +67,8 @@ export async function POST(request: Request) {
     const progress = blocks.flatMap((b, blockIndex) => {
       const status = b.status === 'done' ? 'completed' : b.status === 'todo' ? 'pending' : b.status
       return status === 'pending' ? [] : [{ userId: user._id, planId: saved._id, blockIndex, status,
-        completionPercentage: status === 'completed' ? 100 : b.progressPercentage ?? 0, notes: b.notes }]
+        completionPercentage: status === 'completed' ? 100 : b.progressPercentage ?? 0, notes: b.notes,
+        startedAt: b.startedAt ? new Date(b.startedAt) : undefined, actualDuration: b.actualDuration }]
     })
     if (progress.length) await BlockProgress.insertMany(progress)
     return NextResponse.json(saved.toObject())

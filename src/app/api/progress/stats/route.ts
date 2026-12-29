@@ -4,6 +4,7 @@ import { connectDB } from '@/lib/mongodb'
 import { User } from '@/models/User'
 import { Plan } from '@/models/Plan'
 import { BlockProgress } from '@/models/BlockProgress'
+import { plannedMinutes, summarizeDurations, type DurationObservation } from '@/lib/durationInsights'
 
 export const runtime = 'nodejs'
 
@@ -39,6 +40,15 @@ export async function GET(_req: NextRequest) {
       userId,
       planId: { $in: planIds },
     }).lean()
+    const plansById = new Map(plans.map(plan => [plan._id.toString(), plan]))
+    const observations: DurationObservation[] = []
+    for (const entry of progressEntries) {
+      const task = plansById.get(entry.planId.toString())?.tasks[entry.blockIndex]
+      if (entry.status === 'completed' && task && typeof entry.actualDuration === 'number') {
+        observations.push({ category: task.category || 'personal',
+          planned: plannedMinutes(task.startTime, task.endTime), actual: entry.actualDuration })
+      }
+    }
 
     const completedBlocks = progressEntries.filter(
       (p) => p.status === 'completed'
@@ -159,6 +169,7 @@ export async function GET(_req: NextRequest) {
       categoryBreakdown,
       weeklyProgress: dailyProgress.slice(-7),
       dailyProgress,
+      durationInsights: summarizeDurations(observations),
       streak: {
         current: user.streakCurrent || 0,
         longest: user.streakLongest || 0,

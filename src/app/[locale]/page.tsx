@@ -5,6 +5,7 @@ import ScheduleView from '@/components/ScheduleView'
 import type { Plan } from '@/lib/types'
 import { useTranslations } from 'next-intl'
 import { getPlanByDate, localDate } from '@/lib/storage'
+import { Link } from '@/i18n/navigation'
 
 export default function Home() {
   const [plan, setPlan] = useState<Plan | null>(null)
@@ -50,6 +51,9 @@ export default function Home() {
         ) : !loading ? (
           <BrainDump onPlanReady={setPlan} onLoading={setLoading} />
         ) : null}
+        <footer className="mt-8 text-sm text-muted-foreground">
+          <Link href="/pilot" className="underline">{t('home.pilotLink')}</Link>
+        </footer>
 
       </div>
   )

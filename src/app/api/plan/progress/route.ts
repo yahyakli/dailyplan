@@ -142,7 +142,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body: ProgressUpdateRequest = await req.json()
-    const { planDate, blockIndex, status, completionPercentage, notes, actualDuration } = body
+    const { planDate, blockIndex, status, completionPercentage, notes } = body
 
     if (!planDate || blockIndex === undefined || !status) {
       return NextResponse.json(
@@ -243,8 +243,11 @@ export async function POST(req: NextRequest) {
     }
 
     // Update progress
+    const actualDuration = status === 'completed' && currentProgress?.startedAt
+      ? Math.max(0.1, Math.round((Date.now() - currentProgress.startedAt.getTime()) / 6000) / 10)
+      : undefined
     const progress = await updateBlockProgress(userId, planId, blockIndex, {
-      status,
+      status: status === currentStatus ? undefined : status,
       completionPercentage: finalCompletionPercentage,
       notes,
       actualDuration,

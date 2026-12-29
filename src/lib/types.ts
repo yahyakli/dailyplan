@@ -19,6 +19,8 @@ export interface Block {
   notes?: string
   completed?: boolean
   progressPercentage?: number
+  startedAt?: string
+  actualDuration?: number
 }
 
 export interface Plan {

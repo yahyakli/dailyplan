@@ -37,7 +37,6 @@ interface ScheduleBlockProps {
   isActive?: boolean
   progress?: BlockProgressInfo
   onProgressUpdate?: (updates: Partial<BlockProgressInfo>) => void
-  onComplete?: () => void
   onUndo?: () => void
   isGuest?: boolean
   isLocked?: boolean
@@ -65,7 +64,6 @@ export default function ScheduleBlock({
   isActive = false,
   progress,
   onProgressUpdate,
-  onComplete,
   onUndo,
   isGuest = false,
   isLocked = false,
@@ -136,7 +134,6 @@ export default function ScheduleBlock({
     })
 
     if (value === 100) {
-      onComplete?.()
     }
   }
 
@@ -145,7 +142,6 @@ export default function ScheduleBlock({
       status: 'completed',
       completionPercentage: 100,
     })
-    onComplete?.()
   }
 
   const handleUndo = () => {

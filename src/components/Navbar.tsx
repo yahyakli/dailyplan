@@ -96,7 +96,7 @@ export default function Navbar() {
         <div style={{ alignItems: 'center', gap: 4 }} className="hidden sm:flex">
           <NavLink href="/" active={pathname === '/'}>{t('nav.plan')}</NavLink>
           <NavLink href="/history" active={pathname === '/history'}>{t('nav.history')}</NavLink>
-          {session && <NavLink href="/progress" active={pathname === '/progress'}>{t('nav.progress') || 'Progress'}</NavLink>}
+          <NavLink href="/progress" active={pathname === '/progress'}>{t('nav.progress')}</NavLink>
           {!session && <NavLink href="/settings" active={pathname === '/settings'}>{t('nav.settings')}</NavLink>}
 
           <LanguageSwitcher />
@@ -264,6 +264,7 @@ export default function Navbar() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <MobileNavLink href="/" active={pathname === '/'} onClick={() => setMobileMenuOpen(false)} icon={<Calendar size={18} />}>{t('nav.plan')}</MobileNavLink>
             <MobileNavLink href="/history" active={pathname === '/history'} onClick={() => setMobileMenuOpen(false)} icon={<History size={18} />}>{t('nav.history')}</MobileNavLink>
+            <MobileNavLink href="/progress" active={pathname === '/progress'} onClick={() => setMobileMenuOpen(false)} icon={<TrendingUp size={18} />}>{t('nav.progress')}</MobileNavLink>
 
             {status === 'loading' ? (
               <>
@@ -272,7 +273,6 @@ export default function Navbar() {
               </>
             ) : session ? (
               <>
-                <MobileNavLink href="/progress" active={pathname === '/progress'} onClick={() => setMobileMenuOpen(false)} icon={<TrendingUp size={18} />}>{t('nav.progress') || 'Progress'}</MobileNavLink>
                 <MobileNavLink href="/leaderboard" active={pathname === '/leaderboard'} onClick={() => setMobileMenuOpen(false)} icon={<Trophy size={18} />}>{t('nav.leaderboard')}</MobileNavLink>
                 <MobileNavLink href="/badges" active={pathname === '/badges'} onClick={() => setMobileMenuOpen(false)} icon={<Medal size={18} />}>{t('nav.badges') || 'Badges'}</MobileNavLink>
                 <MobileNavLink href="/profile" active={pathname === '/profile'} onClick={() => setMobileMenuOpen(false)} icon={<User size={18} />}>{t('nav.profile')}</MobileNavLink>

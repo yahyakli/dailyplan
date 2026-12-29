@@ -22,7 +22,7 @@ export default auth((req) => {
   const pathname = nextUrl.pathname;
   const pathnameWithoutLocale = pathname.replace(/^\/(en|fr|ar)/, '') || '/';
 
-  const isProtectedRoute = ['/progress', '/badges', '/settings'].some((path) =>
+  const isProtectedRoute = ['/badges', '/settings'].some((path) =>
     pathnameWithoutLocale.startsWith(path)
   );
   const isAuthRoute = pathnameWithoutLocale.startsWith('/auth');

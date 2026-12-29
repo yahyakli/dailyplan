@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
+import DurationInsights from '@/components/DurationInsights'
+import type { DurationInsight } from '@/lib/durationInsights'
 import { TrendingUp, Calendar, CheckCircle2, Target, BarChart3 } from 'lucide-react'
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -20,6 +22,7 @@ interface ProgressStats {
   categoryBreakdown: Record<string, { total: number; completed: number; rate: number }>
   weeklyProgress: Array<{ date: string; completed: number; total: number; rate: number }>
   dailyProgress: Array<{ date: string; completed: number; total: number; rate: number }>
+  durationInsights: DurationInsight[]
   streak: { current: number; longest: number }
 }
 
@@ -39,6 +42,9 @@ export default function ProgressPage() {
   }, [status])
 
   if (status === 'loading' || (status === 'authenticated' && loading)) return <div className="p-8 text-center text-muted-foreground">Loading...</div>
+  if (status === 'unauthenticated') return <div className="max-w-4xl mx-auto p-6">
+    <DurationInsights guest />
+  </div>
   if (!stats) return <div className="p-8 text-center text-muted-foreground">No data found.</div>
 
   const pieData = Object.entries(stats.categoryBreakdown).map(([name, data]) => ({
@@ -49,6 +55,7 @@ export default function ProgressPage() {
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-8 fade-up">
       <h1 className="text-3xl font-bold font-heading">Progress Analytics</h1>
+      <DurationInsights guest={false} accountInsights={stats.durationInsights} />
 
       {/* KPI Tiles */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

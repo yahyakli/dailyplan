@@ -123,9 +123,10 @@ export async function updateBlockProgress(
   const progress = await BlockProgress.findOneAndUpdate(
     { userId, planId, blockIndex },
     {
-      ...updates,
+      ...Object.fromEntries(Object.entries(updates).filter(([, value]) => value !== undefined)),
       ...(updates.status === 'in_progress' && { startedAt: new Date() }),
       ...(updates.status === 'completed' && { completedAt: new Date() }),
+      ...(updates.status === 'pending' && { startedAt: null, completedAt: null, actualDuration: null }),
     },
     { upsert: true, new: true }
   )
