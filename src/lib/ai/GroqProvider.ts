@@ -6,9 +6,9 @@ export class GroqProvider implements AIProvider {
   readonly name = 'Groq'
 
   async generateResponse(prompt: AIPrompt, apiKey: string): Promise<AIResponse> {
-    const groq = new Groq({ apiKey })
+    const groq = new Groq({ apiKey, maxRetries: 0 })
     const maxRetries = 3
-    const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']
+    const models = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b']
     let lastError: Error | null = null
 
     for (let modelIndex = 0; modelIndex < models.length; modelIndex++) {
@@ -43,7 +43,8 @@ export class GroqProvider implements AIProvider {
 
         } catch (err: unknown) {
           lastError = err instanceof Error ? err : new Error(String(err))
-          if (typeof err === 'object' && err !== null && 'status' in err && err.status === 400) break
+          if (typeof err === 'object' && err !== null && 'status' in err &&
+            (err.status === 400 || err.status === 404)) break
           
           // If rate limited, retry with backoff or switch model
           if (typeof err === 'object' && err !== null && 'status' in err && err.status === 429) {
