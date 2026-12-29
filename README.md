@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Guest planning works locally without an AI provider or database. Enter one task per line and optionally add a duration such as `Read (45m)`. Tasks without a duration receive 30 minutes.
+Open http://localhost:3000. Guest planning works locally without an AI provider or database. Enter one task per line, such as `[high] Read (45m)`. Priorities are low, medium, high and critical. Defaults are medium and 30 minutes.
 
 ## Account features
 
@@ -27,6 +27,7 @@ Signed-in users can import local guest plans in Settings. Existing account plans
 ## Planning
 
 - Create a plan with a date and available time window.
+- Add fixed commitments with a title and start and end times. The planner schedules tasks around them in priority order.
 - Start the plan and update task progress.
 - Select Replan remaining to choose a resume time and mark fixed commitments. Preview changes before applying them.
 - If tasks cannot fit, adjust the resume time or plan window. The preview keeps those tasks visible.

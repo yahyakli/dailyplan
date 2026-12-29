@@ -197,5 +197,14 @@
     "success": "Plan importé",
     "conflict": "Un plan existe déjà à cette date ou heure.",
     "error": "Impossible d’importer ce plan."
+  },
+  "planning": {
+    "taskHelp": "Saisissez une tâche par ligne, par exemple [high] Rédiger le rapport (45m). Priorités acceptées : low, medium, high, critical. Par défaut, medium et 30 minutes.",
+    "fixedTitle": "Engagements fixes",
+    "fixedHelp": "Ajoutez les rendez-vous à une heure précise dans votre plage de planification.",
+    "title": "Titre",
+    "add": "Ajouter un engagement",
+    "remove": "Supprimer",
+    "fixedError": "Vérifiez les horaires et les titres. Les engagements doivent tenir dans la plage sans se chevaucher."
   }
 }

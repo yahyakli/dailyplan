@@ -56,4 +56,8 @@ The production build, lint with errors only, and five unit tests passed in the p
 
 Eight automated tests, lint with errors only, TypeScript and the production build passed. Chrome verified guest plan generation, fixed commitment selection, preview, apply and persistence after reload. Account import, account replanning and live AI generation still need testing with a configured database and provider. The local production server logged an authentication host configuration error during browser testing, so that session cannot establish account behavior.
 
-Remaining product work includes priority-aware scheduling shared across both paths, editable fixed commitments at capture time, richer estimate feedback, and a pilot with real users. Recovery currently requires all movable tasks to fit before applying. It keeps unplaced tasks visible for adjustment.
+## Priority scheduling update
+
+Guest and account planning now share priority ordering, duration parsing, fixed commitments and overflow handling. The account provider can enrich matching task descriptions and categories. Chrome verified the guest capture form and generated ordering. Ten automated tests, lint, TypeScript and the production build passed. Live account generation remains unverified.
+
+Remaining product work includes richer estimate feedback and a pilot with real users. Recovery currently requires all movable tasks to fit before applying. It keeps unplaced tasks visible for adjustment.

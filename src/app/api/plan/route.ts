@@ -10,10 +10,8 @@ import { AILog } from '@/models/AILog'
 import { XPLog } from '@/models/XPLog'
 import { sha256 } from '@/lib/hash'
 import {
-  findInternalConflicts,
   calculateAvailableSlots,
   timeToMinutes,
-  minutesToTime,
 } from '@/lib/timeValidation'
 import {
   checkTimeConflicts,
@@ -23,6 +21,7 @@ import {
 } from '@/lib/timeSlots.server'
 import type { Block, GeneratedPlan } from '@/lib/types'
 import { calculateXP } from '@/lib/scoring'
+import { parsePlanningTasks, scheduleTasks, type FixedCommitment } from '@/lib/localPlanner'
 import { runBadgeCheck } from '@/lib/badges'
 
 import { getAIProvider } from '@/lib/ai'
@@ -31,7 +30,7 @@ export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {
   try {
-    const { tasks: braindump, startTime, endTime, context, date, locale, resolution } = await req.json()
+    const { tasks: braindump, startTime, endTime, context, date, locale, resolution, fixed } = await req.json()
     const selectedTags = context ? context.split(',') : []
 
     // 1. Authentication & Rate Limiting
@@ -105,41 +104,28 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    // 4. Post-processing & Validation
-    // Programmatic gap enforcement (ensure 10m gap)
-    planData.tasks.sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime))
-    for (let i = 0; i < planData.tasks.length - 1; i++) {
-      const current = planData.tasks[i]
-      const next = planData.tasks[i + 1]
-      const currentEndMins = timeToMinutes(current.endTime)
-      const nextStartMins = timeToMinutes(next.startTime)
-      
-      if (nextStartMins < currentEndMins + 10) {
-        const newStartMins = currentEndMins + 10
-        const duration = timeToMinutes(next.endTime) - nextStartMins
-        next.startTime = minutesToTime(newStartMins)
-        next.endTime = minutesToTime(newStartMins + duration)
-      }
+    // Use the same priority and fixed-commitment scheduler as guest planning.
+    if (fixed !== undefined && (!Array.isArray(fixed) || fixed.length > 100 ||
+      !fixed.every((item: FixedCommitment) => item && typeof item.title === 'string' &&
+        typeof item.startTime === 'string' && typeof item.endTime === 'string'))) {
+      return NextResponse.json({ error: 'Invalid fixed commitments' }, { status: 400 })
     }
-
-    // Validate boundaries
-    const dayEndMins = timeToMinutes(endTime)
-    const validTasks = planData.tasks.filter(t => timeToMinutes(t.endTime) <= dayEndMins)
-    const overflow = planData.tasks.filter(t => timeToMinutes(t.endTime) > dayEndMins).map(t => t.title)
-
-    // Check internal conflicts
-    const blocksAsBlocks: Block[] = validTasks.map((t, i) => ({
-      ...t,
-      durationMin: timeToMinutes(t.endTime) - timeToMinutes(t.startTime),
-      status: 'todo',
-      xpValue: t.xpValue || 10,
-      order: i,
-    }))
-
-    const internalConflicts = findInternalConflicts(blocksAsBlocks)
-    if (internalConflicts.length > 0) {
-      return NextResponse.json({ error: 'Generated schedule has internal conflicts' }, { status: 400 })
+    let scheduled: ReturnType<typeof scheduleTasks>
+    try {
+      scheduled = scheduleTasks({
+        tasks: parsePlanningTasks(braindump).map(task => {
+          const suggestion = planData.tasks.find(item => item.title.trim().toLowerCase() === task.title.toLowerCase())
+          return { ...task, category: suggestion?.category ?? task.category,
+            description: suggestion?.description, xpValue: suggestion?.xpValue }
+        }),
+        fixed: fixed as FixedCommitment[] | undefined,
+        startTime, endTime,
+      })
+    } catch (error) {
+      return NextResponse.json({ error: error instanceof Error ? error.message : 'Invalid schedule' }, { status: 400 })
     }
+    const blocksAsBlocks: Block[] = scheduled.blocks
+    const overflow = scheduled.overflow
 
     // 5. External Conflict Detection
     let existingPlanId: string | null = null
@@ -181,7 +167,8 @@ export async function POST(req: NextRequest) {
         startTime,
         endTime,
         contextTags: selectedTags,
-        tasks: blocksAsBlocks,
+        tasks: blocksAsBlocks.map(block => ({ ...block, status: 'todo' })),
+        overflow,
         status: 'draft',
         totalXPEarned: 0,
         completionRate: 0,

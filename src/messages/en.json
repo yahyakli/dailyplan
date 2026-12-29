@@ -197,5 +197,14 @@
     "success": "Plan imported",
     "conflict": "This date or time already has an account plan. Nothing was imported.",
     "error": "Could not import this plan."
+  },
+  "planning": {
+    "taskHelp": "Enter one task per line. Add a priority and duration, for example [high] Write report (45m). Priorities are low, medium, high and critical. Defaults are medium and 30 minutes.",
+    "fixedTitle": "Fixed commitments",
+    "fixedHelp": "Add appointments that must stay at a specific time within your planning window.",
+    "title": "Title",
+    "add": "Add commitment",
+    "remove": "Remove",
+    "fixedError": "Check the time window and commitment titles. Commitments must fit without overlapping."
   }
 }

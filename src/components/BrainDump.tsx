@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { savePlanLocally, getGuestPlanCount } from '@/lib/storage'
 import { normalizePlan } from '@/lib/planAdapter'
-import { createLocalPlan } from '@/lib/localPlanner'
+import { createLocalPlan, scheduleTasks, type FixedCommitment } from '@/lib/localPlanner'
 import { useSession } from 'next-auth/react'
 import { toast } from 'sonner'
 import type { Plan, Badge } from '@/lib/types'
@@ -10,7 +10,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { Star, AlertTriangle, Calendar, Info, Sparkles, Timer, ArrowRight } from 'lucide-react'
 import BadgeUnlockToast from './BadgeUnlockToast'
 import TimeSlotVisualizer from './TimeSlotVisualizer'
-import { timeToMinutes, type AvailableSlot } from '@/lib/timeValidation'
+import { timeToMinutes, minutesToTime, type AvailableSlot } from '@/lib/timeValidation'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -56,6 +56,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
   const localTodayStr = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0]
 
   const [tasks, setTasks] = useState('')
+  const [fixed, setFixed] = useState<FixedCommitment[]>([])
   const [date, setDate] = useState(localTodayStr)
   const [startTime, setStartTime] = useState('08:00')
   const [endTime, setEndTime] = useState('17:00')
@@ -79,14 +80,20 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
   useEffect(() => {
     const saved = localStorage.getItem('dailyplan:draft:tasks')
     if (saved) setTasks(saved)
+    try {
+      const commitments = JSON.parse(localStorage.getItem('dailyplan:draft:fixed') || '[]')
+      if (Array.isArray(commitments)) setFixed(commitments.filter(item =>
+        item && typeof item.title === 'string' && typeof item.startTime === 'string' && typeof item.endTime === 'string'))
+    } catch { /* Ignore an incomplete saved draft. */ }
   }, [])
 
   useEffect(() => {
     const timer = setTimeout(() => {
       localStorage.setItem('dailyplan:draft:tasks', tasks)
+      localStorage.setItem('dailyplan:draft:fixed', JSON.stringify(fixed))
     }, 1000)
     return () => clearTimeout(timer)
-  }, [tasks])
+  }, [tasks, fixed])
 
   // Initialize and reset times based on date
   useEffect(() => {
@@ -192,6 +199,12 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
       toast.error(t('braindump.errorNoTasks'))
       return
     }
+    try {
+      scheduleTasks({ tasks: [], fixed, startTime, endTime })
+    } catch {
+      toast.error(t('planning.fixedError'))
+      return
+    }
 
     setLoading(true)
     onLoading(true)
@@ -201,7 +214,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
 
     try {
       if (!session) {
-        const plan = createLocalPlan({ tasks, date, startTime, endTime, contextTags: selectedTags })
+        const plan = createLocalPlan({ tasks, date, startTime, endTime, contextTags: selectedTags, fixed })
         savePlanLocally(plan)
         onPlanReady(plan)
         toast.success(t('braindump.successToast'))
@@ -217,7 +230,8 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           context: selectedTags.join(','), 
           date, 
           locale,
-          resolution
+          resolution,
+          fixed,
         }),
       })
 
@@ -303,7 +317,7 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           placeholder={t('braindump.placeholder')}
           className="w-full min-h-[140px] p-4 bg-muted/50 border border-border rounded-xl text-foreground text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none leading-relaxed"
         />
-        {!session && <p className="text-sm text-muted-foreground">{t('braindump.localHelp')}</p>}
+        <p className="text-sm text-muted-foreground">{t('planning.taskHelp')}</p>
       </div>
 
       {/* Date & Time Pickers */}
@@ -343,6 +357,29 @@ export default function BrainDump({ onPlanReady, onLoading }: Props) {
           />
         </div>
       </div>
+
+      <section className="space-y-3">
+        <h2 className="font-semibold">{t('planning.fixedTitle')}</h2>
+        <p className="text-sm text-muted-foreground">{t('planning.fixedHelp')}</p>
+        {fixed.map((item, index) => (
+          <div key={index} className="grid gap-2 rounded-lg border p-3">
+            <label className="text-sm">{t('planning.title')}
+              <Input value={item.title} onChange={e => setFixed(prev => prev.map((v, i) => i === index ? { ...v, title: e.target.value } : v))} />
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {(['startTime', 'endTime'] as const).map(field => (
+                <label key={field} className="text-sm">{t(`braindump.${field}`)}
+                  <Input type="time" value={item[field]} onChange={e => setFixed(prev => prev.map((v, i) => i === index ? { ...v, [field]: e.target.value } : v))} />
+                </label>
+              ))}
+            </div>
+            <button type="button" className="justify-self-start text-sm underline" onClick={() => setFixed(prev => prev.filter((_, i) => i !== index))}>{t('planning.remove')}</button>
+          </div>
+        ))}
+        <button type="button" className="rounded border p-2 text-sm" onClick={() => setFixed(prev => [...prev, {
+          title: '', startTime, endTime: minutesToTime(Math.min(timeToMinutes(startTime) + 30, timeToMinutes(endTime))),
+        }])}>{t('planning.add')}</button>
+      </section>
 
       {/* Context Tags */}
       <div className="space-y-3">

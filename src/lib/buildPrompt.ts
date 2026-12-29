@@ -27,7 +27,7 @@ Rules:
 5. 'Deep Work' → 90-min focus blocks, minimal context switching.
 6. 'Meetings' → buffer 15 min before/after each meeting slot.
 7. Group related tasks. Batch communication tasks together.
-8. Fixed-time tasks (e.g. '3pm call') MUST be placed at their stated time.
+8. Preserve explicit [low], [medium], [high], or [critical] task priorities. Keep each input task distinct.
 9. Leave a 10-minute gap between consecutive task blocks.
 10. Categories must be exactly one of: work, health, personal, learning, admin, creative.
 11. Priority must be exactly one of: low, medium, high, critical.
