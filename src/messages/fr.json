@@ -99,7 +99,9 @@
     "perfect": "✓ Parfait",
     "blocks": "blocs",
     "overflowLabel": "débordement",
-    "highPriorityLabel": "haute priorité"
+    "highPriorityLabel": "haute priorité",
+    "loadError": "Impossible de charger vos plans. Veuillez réessayer.",
+    "retry": "Réessayer"
   },
   "leaderboard": {
     "topPlanners": "Meilleurs planificateurs",

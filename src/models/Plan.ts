@@ -16,6 +16,7 @@ export interface ITask {
 }
 
 export interface IPlan extends Document {
+  isArchived?: boolean
   userId?: mongoose.Types.ObjectId | null
   guestSessionId?: string
   title: string
@@ -51,6 +52,7 @@ const TaskSchema = new Schema<ITask>({
 })
 
 const PlanSchema = new Schema<IPlan>({
+  isArchived: { type: Boolean, default: false },
   userId: { type: Schema.Types.ObjectId, ref: 'User', index: true },
   guestSessionId: { type: String, index: true },
   title: { type: String, required: true, maxlength: 80 },

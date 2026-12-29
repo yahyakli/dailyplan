@@ -7,6 +7,7 @@ import { getRecentPlans } from '@/lib/storage'
 import { Link } from '@/i18n/navigation'
 import HistoryCard from '@/components/HistoryCard'
 import PlanDetailDrawer from '@/components/PlanDetailDrawer'
+import GuestPlanImport from '@/components/GuestPlanImport'
 import { useTranslations } from 'next-intl'
 import { CalendarDays } from 'lucide-react'
 
@@ -16,13 +17,15 @@ export default function HistoryPage() {
   const [selected, setSelected] = useState<Plan | null>(null)
   const [cursor, setCursor] = useState<string | null>(null)
   const [hasMore, setHasMore] = useState(true)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const observerRef = useRef<HTMLDivElement>(null)
   const t = useTranslations()
 
   const fetchPlans = useCallback(async (reset = false) => {
-    if (loading || (!hasMore && !reset)) return
+    if ((!reset && loading) || (!hasMore && !reset)) return
     setLoading(true)
+    setFailed(false)
     try {
       const url = `/api/history?limit=10${cursor && !reset ? `&cursor=${cursor}` : ''}`
       const res = await fetch(url)
@@ -35,6 +38,7 @@ export default function HistoryPage() {
       setHasMore(!!data.nextCursor)
     } catch (err) {
       console.error(err)
+      setFailed(true)
     } finally {
       setLoading(false)
     }
@@ -45,6 +49,8 @@ export default function HistoryPage() {
     if (status === 'unauthenticated') {
       setPlans(getRecentPlans())
       setHasMore(false)
+      setLoading(false)
+      setFailed(false)
       return
     }
     fetchPlans(true)
@@ -53,14 +59,14 @@ export default function HistoryPage() {
   // Infinite scroll
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && hasMore && !loading) {
+      if (entries[0].isIntersecting && hasMore && !loading && !failed) {
         fetchPlans()
       }
     }, { threshold: 1.0 })
 
     if (observerRef.current) observer.observe(observerRef.current)
     return () => observer.disconnect()
-  }, [hasMore, loading, fetchPlans])
+  }, [hasMore, loading, failed, fetchPlans])
 
   return (
     <div style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(24px, 5vw, 40px)' }} className="px-4 sm:px-6">
@@ -77,7 +83,13 @@ export default function HistoryPage() {
           </div>
         )}
 
-        {plans.length === 0 && !loading ? (
+        {session && <div className="mb-6"><GuestPlanImport onImported={() => fetchPlans(true)} /></div>}
+        {failed && <div role="alert" className="mb-4 space-y-2">
+          <p>{t('history.loadError')}</p>
+          <button type="button" className="rounded border px-3 py-2" onClick={() => fetchPlans(true)}>{t('history.retry')}</button>
+        </div>}
+        {loading && <p role="status">{t('common.loading')}</p>}
+        {plans.length === 0 && !loading && !failed ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--ink-muted)' }}>
             <CalendarDays size={48} strokeWidth={1} style={{ margin: '0 auto 16px', opacity: 0.5 }} />
             <p style={{ fontSize: 15 }}>{t('history.empty')} <Link href="/" style={{ color: 'var(--brand-color)' }}>{t('history.createFirst')}</Link></p>

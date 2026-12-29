@@ -99,7 +99,9 @@
     "perfect": "✓ مثالي",
     "blocks": "كتل",
     "overflowLabel": "فائض",
-    "highPriorityLabel": "أولوية عالية"
+    "highPriorityLabel": "أولوية عالية",
+    "loadError": "تعذر تحميل خططك. يرجى المحاولة مجددًا.",
+    "retry": "حاول مجددًا"
   },
   "leaderboard": {
     "topPlanners": "أفضل المخططين",

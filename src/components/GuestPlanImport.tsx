@@ -7,7 +7,7 @@ import { normalizePlan } from '@/lib/planAdapter'
 import type { Plan } from '@/lib/types'
 import { toast } from 'sonner'
 
-export default function GuestPlanImport() {
+export default function GuestPlanImport({ onImported }: { onImported?: () => void } = {}) {
   const t = useTranslations('migration')
   const [plans, setPlans] = useState<Plan[]>([])
   const [busy, setBusy] = useState<string | null>(null)
@@ -29,6 +29,7 @@ export default function GuestPlanImport() {
       const saved = normalizePlan(await res.json())
       savePlanLocally(saved)
       setPlans(prev => prev.filter(p => p.date !== plan.date))
+      onImported?.()
       toast.success(t('success'))
     } catch {
       toast.error(t('error'))
