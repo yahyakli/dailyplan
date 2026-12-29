@@ -24,8 +24,7 @@
     "headline": "Qu'est-ce qui vous attend",
     "headlineAccent": "aujourd'hui ?",
     "subtitle": "Déversez tout. dailyplan transforme ça en une journée planifiée bloc par bloc.",
-    "scheduling": "Planification de votre journée...",
-    "pilotLink": "Fiche pilote"
+    "scheduling": "Planification de votre journée..."
   },
   "braindump": {
     "editBlock": "Modifier la tâche",
@@ -216,35 +215,6 @@
     "averages": "Moyenne prévue : {planned} min · écoulée : {actual} min",
     "more": "Terminez au moins trois tâches de cette catégorie pour obtenir une suggestion.",
     "suggestion": "Pour des tâches similaires, prévoyez environ {minutes} minutes."
-  },
-  "pilot": {
-    "title": "Fiche pilote",
-    "help": "Utilisez des numéros anonymes. Les réponses restent dans ce navigateur jusqu’à leur export ou suppression. Demandez le consentement avant d’enregistrer.",
-    "participant": "Numéro du participant",
-    "createdPlan": "A créé un planning",
-    "replanned": "A replanifié",
-    "completedTask": "A terminé une tâche",
-    "usefulness": "Utilité (1 faible, 5 élevée)",
-    "choose": "Choisir une note",
-    "days": "Jours d’utilisation cette semaine",
-    "followupPending": "Suivi en attente",
-    "timing": "Les estimations ont-elles été utiles ?",
-    "unanswered": "Sans réponse",
-    "yes": "Oui",
-    "no": "Non",
-    "consent": "Le participant accepte l’enregistrement de ces réponses.",
-    "save": "Enregistrer",
-    "invalid": "Choisissez une note et confirmez le consentement.",
-    "saved": "Réponse enregistrée localement.",
-    "storageError": "Le stockage local est indisponible.",
-    "summary": "Résumé du pilote",
-    "recorded": "Participants enregistrés : {count}",
-    "average": "Utilité moyenne",
-    "repeat": "Utilisation sur au moins deux jours",
-    "export": "Exporter en CSV",
-    "clear": "Effacer la fiche",
-    "confirmClear": "Effacer toutes les réponses locales ?",
-    "cleared": "Fiche effacée."
   },
   "design": {
     "homeTitle": "Organisez votre journée.",

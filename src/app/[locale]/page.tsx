@@ -7,7 +7,6 @@ import PlannerGuide from '@/components/PlannerGuide'
 import type { Plan } from '@/lib/types'
 import { useTranslations } from 'next-intl'
 import { getPlanByDate, localDate } from '@/lib/storage'
-import { Link } from '@/i18n/navigation'
 
 export default function Home() {
   const [plan, setPlan] = useState<Plan | null>(null)
@@ -38,9 +37,6 @@ export default function Home() {
           {[0, 1, 2].map(i => <div key={i} className="skeleton h-16" />)}
         </div>}
         {plan && !loading && <ScheduleView plan={plan} onReset={() => setPlan(null)} />}
-        <footer className="mt-8 text-sm text-muted-foreground">
-          <Link href="/pilot" className="underline">{t('home.pilotLink')}</Link>
-        </footer>
       </div>
       {capture && <PlannerGuide />}
     </div>
