@@ -82,6 +82,7 @@
     "loadingProgress": "Chargement du progrès...",
     "guestNotice": "Mode Invité : Le progrès est sauvegardé localement mais ne sera pas synchronisé.",
     "undoSuccess": "Annulation réussie",
+    "undoFailed": "Impossible d'annuler cette action.",
     "undoPoints": "(-{points} Points)",
     "didNotFit": "N'a pas pu être inséré :"
   },
@@ -101,7 +102,9 @@
     "overflowLabel": "débordement",
     "highPriorityLabel": "haute priorité",
     "loadError": "Impossible de charger vos plans. Veuillez réessayer.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "tasks": "Tâches",
+    "recreate": "Recréer le plan"
   },
   "leaderboard": {
     "topPlanners": "Meilleurs planificateurs",
@@ -151,8 +154,13 @@
     "appearanceDesc": "Choisissez comment DailyPlan apparaît sur votre appareil. Le mode clair est parfait pour une utilisation en journée, tandis que le mode sombre repose vos yeux la nuit.",
     "accountSection": "Information du compte",
     "nameLabel": "Nom",
+    "avatarLabel": "URL de l'avatar",
     "emailLabel": "E-mail",
     "saving": "Enregistrement...",
+    "save": "Enregistrer",
+    "preferences": "Préférences",
+    "theme": "Thème",
+    "language": "Langue",
     "emailReadOnly": "L'e-mail ne peut pas être modifié",
     "dangerZone": "Zone de Danger",
     "changePassword": "Changer le mot de passe",

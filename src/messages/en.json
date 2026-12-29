@@ -82,6 +82,7 @@
     "loadingProgress": "Loading progress...",
     "guestNotice": "Guest Mode: Progress saved locally but won't sync across devices.",
     "undoSuccess": "Undo successful",
+    "undoFailed": "Could not undo this action.",
     "undoPoints": "(-{points} Points)",
     "didNotFit": "Did not fit:"
   },
@@ -101,7 +102,9 @@
     "overflowLabel": "overflow",
     "highPriorityLabel": "high priority",
     "loadError": "Could not load your plans. Please try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "tasks": "Tasks",
+    "recreate": "Recreate plan"
   },
   "leaderboard": {
     "topPlanners": "Top planners",
@@ -151,8 +154,13 @@
     "appearanceDesc": "Choose how DailyPlan appears on your device. Light mode is perfect for daytime use, while dark mode is easier on your eyes at night.",
     "accountSection": "Account Information",
     "nameLabel": "Name",
+    "avatarLabel": "Avatar URL",
     "emailLabel": "Email",
     "saving": "Saving...",
+    "save": "Save",
+    "preferences": "Preferences",
+    "theme": "Theme",
+    "language": "Language",
     "emailReadOnly": "Email cannot be changed",
     "dangerZone": "Danger Zone",
     "changePassword": "Change Password",

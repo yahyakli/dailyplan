@@ -82,6 +82,7 @@
     "loadingProgress": "جاري تحميل التقدم...",
     "guestNotice": "وضع الزائر: يتم حفظ التقدم محلياً ولن تتم مزامنته عبر الأجهزة.",
     "undoSuccess": "تم التراجع بنجاح",
+    "undoFailed": "تعذر التراجع عن هذا الإجراء.",
     "undoPoints": "({points}- نقاط)",
     "didNotFit": "لم يتم إدراجه:"
   },
@@ -101,7 +102,9 @@
     "overflowLabel": "فائض",
     "highPriorityLabel": "أولوية عالية",
     "loadError": "تعذر تحميل خططك. يرجى المحاولة مجددًا.",
-    "retry": "حاول مجددًا"
+    "retry": "حاول مجددًا",
+    "tasks": "المهام",
+    "recreate": "إعادة إنشاء الخطة"
   },
   "leaderboard": {
     "topPlanners": "أفضل المخططين",
@@ -151,8 +154,13 @@
     "appearanceDesc": "اختر كيف يظهر DailyPlan على جهازك. الوضع الفاتح مثالي للاستخدام نهاراً، بينما الوضع الداكن أسهل على عينيك ليلاً.",
     "accountSection": "معلومات الحساب",
     "nameLabel": "الاسم",
+    "avatarLabel": "رابط الصورة الشخصية",
     "emailLabel": "البريد الإلكتروني",
     "saving": "جاري الحفظ...",
+    "save": "حفظ",
+    "preferences": "التفضيلات",
+    "theme": "المظهر",
+    "language": "اللغة",
     "emailReadOnly": "لا يمكن تغيير البريد الإلكتروني",
     "dangerZone": "منطقة الخطر",
     "changePassword": "تغيير كلمة المرور",
