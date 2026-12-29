@@ -1,5 +1,6 @@
 import { type GeneratedPlan } from './types'
 import { z } from 'zod'
+import { PLANNING_CATEGORIES } from './blockCategories'
 
 const GeneratedPlanSchema = z.object({
   planTitle: z.string().max(80),
@@ -9,7 +10,7 @@ const GeneratedPlanSchema = z.object({
     startTime: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/),
     endTime: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/),
     priority: z.enum(['low', 'medium', 'high', 'critical']),
-    category: z.enum(['work', 'health', 'personal', 'learning', 'admin', 'creative']),
+    category: z.enum(PLANNING_CATEGORIES),
     xpValue: z.number().min(5).max(50)
   })),
   aiTip: z.string()

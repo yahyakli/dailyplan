@@ -1,6 +1,6 @@
 // ─── Schedule Types ───────────────────────────────────────────────────────────
 
-export type BlockCategory = 'deep-work' | 'communication' | 'admin' | 'personal' | 'break'
+export type { BlockCategory } from './blockCategories'
 export type Priority = 'high' | 'medium' | 'low'
 
 export interface Block {

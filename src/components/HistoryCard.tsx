@@ -2,6 +2,10 @@ import type { Plan, BlockCategory } from '@/lib/types'
 import { Check, ChevronRight, Lightbulb } from 'lucide-react'
 
 const CATEGORY_COLORS: Record<BlockCategory, string> = {
+  work:            'var(--brand-color)',
+  health:          '#489b75',
+  learning:        '#528ac4',
+  creative:        '#ae77bb',
   'deep-work':     'var(--deep-work)',
   'communication': 'var(--communication)',
   'admin':         'var(--admin)',

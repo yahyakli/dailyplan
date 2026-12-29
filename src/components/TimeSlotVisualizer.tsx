@@ -168,8 +168,14 @@ export default function TimeSlotVisualizer({
 
   const getCategoryColor = (category: string) => {
     switch (category) {
+      case 'work':
       case 'deep-work':
         return 'hsl(var(--primary))'
+      case 'health':
+        return 'hsl(var(--success))'
+      case 'learning':
+      case 'creative':
+        return 'hsl(var(--accent))'
       case 'communication':
         return 'hsl(var(--accent))'
       case 'admin':

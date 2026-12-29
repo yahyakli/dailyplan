@@ -17,6 +17,10 @@ import {
   SkipForward,
   Timer,
   Lock,
+  Heart,
+  BookOpen,
+  Palette,
+  Briefcase,
 } from 'lucide-react'
 
 export type BlockStatus = 'pending' | 'in_progress' | 'completed' | 'skipped'
@@ -43,6 +47,10 @@ interface ScheduleBlockProps {
 }
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  work: <Briefcase size={18} strokeWidth={2} />,
+  health: <Heart size={18} strokeWidth={2} />,
+  learning: <BookOpen size={18} strokeWidth={2} />,
+  creative: <Palette size={18} strokeWidth={2} />,
   'deep-work': <Target size={18} strokeWidth={2} />,
   communication: <MessageCircle size={18} strokeWidth={2} />,
   admin: <ClipboardList size={18} strokeWidth={2} />,
@@ -51,6 +59,10 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
+  work: 'var(--brand-color)',
+  health: '#489b75',
+  learning: '#528ac4',
+  creative: '#ae77bb',
   'deep-work': 'var(--brand-color)',
   communication: '#0fa8d8',
   admin: '#8888a0',

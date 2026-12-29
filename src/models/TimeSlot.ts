@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document, model, models } from 'mongoose'
+import { BLOCK_CATEGORIES } from '@/lib/blockCategories'
 
 export interface ITimeSlot extends Document {
   userId: mongoose.Types.ObjectId
@@ -43,7 +44,7 @@ const TimeSlotSchema = new Schema<ITimeSlot>({
   },
   blockCategory: {
     type: String,
-    enum: ['deep-work', 'communication', 'admin', 'personal', 'break'],
+    enum: [...BLOCK_CATEGORIES],
     required: true
   },
   blockIndex: {
